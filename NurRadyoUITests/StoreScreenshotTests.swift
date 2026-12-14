@@ -2,15 +2,10 @@ import XCTest
 
 /// App Store ekran görüntüleri: uygulama gerçek sunucuya bağlanır ve canlı yayını çalar.
 /// İnternet gerektirir; `SKIP_LIVE_TESTS=1` ile atlanır.
-final class StoreScreenshotTests: XCTestCase {
-    override func setUp() {
-        continueAfterFailure = false
-    }
-
+final class StoreScreenshotTests: UITestCase {
     func testStoreScreenshots() throws {
         try XCTSkipIf(ProcessInfo.processInfo.environment["SKIP_LIVE_TESTS"] == "1", "Canlı sınamalar kapalı")
-        let app = XCUIApplication()
-        app.launch()
+        let app = launchLive()
 
         let play = app.buttons["playButton"]
         assertExists(play, timeout: 20)

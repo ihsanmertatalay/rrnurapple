@@ -52,7 +52,8 @@ struct TimerView: View {
             }
             if !store.radioState.isPlaying {
                 InfoText(text: Strings.timerBroadcastOff, opacity: 0.6)
-                    .padding(.vertical, rem(1))
+                    .padding(.top, rem(1))
+                    .accessibilityIdentifier("timerBroadcastOff")
             }
         }
     }

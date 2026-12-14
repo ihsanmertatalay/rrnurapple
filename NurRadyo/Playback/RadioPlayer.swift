@@ -45,6 +45,10 @@ final class RadioPlayer: NSObject, ObservableObject {
     private var sessionTokens: [NSObjectProtocol] = []
     private var cancellables: Set<AnyCancellable> = []
     private var tapAttached = false
+    private var tapLookupStarted = false
+    private var levelTapMode = LevelTapMode.notAttached
+    /// Akış parça bilgisi vermediğinde dinleme noktasını parçasız takmayı dener (şimdilik yalnızca sınamalarda).
+    var allowsTracklessLevelTap = false
     private var itemHasPlayed = false
 
     // Kesintiler (arama, Siri, başka uygulamanın sesi)
@@ -185,6 +189,15 @@ final class RadioPlayer: NSObject, ObservableObject {
         var processedLevelBuffers: UInt64
         var hasItem: Bool
         var itemFailed: Bool
+        var levelTapMode: LevelTapMode
+        var levelTapPrepares: UInt64
+        var itemTrackCount: Int
+        var itemAudioAssetTracks: Int
+    }
+
+    /// Ses seviyesi dinleme noktasının hangi yolla takıldığı.
+    enum LevelTapMode: String {
+        case notAttached, itemTrack, assetTrack, trackless
     }
 
     var diagnostics: Diagnostics {
@@ -193,7 +206,11 @@ final class RadioPlayer: NSObject, ObservableObject {
             position: CMTimeGetSeconds(player.currentTime()),
             processedLevelBuffers: liveMeter.processedBufferCount(),
             hasItem: player.currentItem != nil,
-            itemFailed: player.currentItem?.status == .failed
+            itemFailed: player.currentItem?.status == .failed,
+            levelTapMode: levelTapMode,
+            levelTapPrepares: liveMeter.prepareCount(),
+            itemTrackCount: player.currentItem?.tracks.count ?? 0,
+            itemAudioAssetTracks: player.currentItem?.tracks.filter { $0.assetTrack?.mediaType == .audio }.count ?? 0
         )
     }
 
@@ -349,6 +366,8 @@ final class RadioPlayer: NSObject, ObservableObject {
         itemTokens.forEach { NotificationCenter.default.removeObserver($0) }
         itemTokens = []
         tapAttached = false
+        tapLookupStarted = false
+        levelTapMode = .notAttached
         itemHasPlayed = false
     }
 
@@ -373,12 +392,33 @@ final class RadioPlayer: NSObject, ObservableObject {
     /// Dalga grafiği için gerçek ses seviyesini ölçen dinleme noktasını tak.
     private func attachLevelTapIfPossible(_ item: AVPlayerItem) {
         guard !tapAttached, item === player.currentItem, item.status == .readyToPlay else { return }
-        let audioTrack = item.tracks
+        let itemTrack = item.tracks
             .compactMap { $0.assetTrack }
             .first { $0.mediaType == .audio }
-        guard let audioTrack, let mix = NRAudioLevelTap.makeAudioMix(track: audioTrack, meter: liveMeter) else { return }
+        if let itemTrack {
+            attachLevelTap(to: item, track: itemTrack, mode: .itemTrack)
+            return
+        }
+        // Canlı akışlarda oynatıcı parçayı vermeyebilir: kaynağın kendisine sor
+        guard !tapLookupStarted else { return }
+        tapLookupStarted = true
+        let asset = item.asset
+        Task { @MainActor [weak self, weak item] in
+            let assetTrack = try? await asset.loadTracks(withMediaType: .audio).first
+            guard let self, let item, item === self.player.currentItem, !self.tapAttached else { return }
+            if let assetTrack {
+                self.attachLevelTap(to: item, track: assetTrack, mode: .assetTrack)
+            } else if self.allowsTracklessLevelTap {
+                self.attachLevelTap(to: item, track: nil, mode: .trackless)
+            }
+        }
+    }
+
+    private func attachLevelTap(to item: AVPlayerItem, track: AVAssetTrack?, mode: LevelTapMode) {
+        guard let mix = NRAudioLevelTap.makeAudioMix(track: track, meter: liveMeter) else { return }
         item.audioMix = mix
         tapAttached = true
+        levelTapMode = mode
     }
 
     private func playerStateChanged() {

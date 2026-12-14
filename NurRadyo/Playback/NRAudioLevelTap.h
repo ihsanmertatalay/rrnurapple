@@ -13,6 +13,9 @@ NS_ASSUME_NONNULL_BEGIN
 /// Şimdiye kadar işlenen ses arabelleği sayısı (ölçümün çalıştığını anlamak için).
 - (uint64_t)processedBufferCount;
 
+/// Dinleme noktasının ses zincirine kaç kez bağlandığı (tanılama için).
+- (uint64_t)prepareCount;
+
 - (void)reset;
 
 @end
@@ -22,7 +25,8 @@ NS_ASSUME_NONNULL_BEGIN
 @interface NRAudioLevelTap : NSObject
 
 /// Parçanın sesini değiştirmeden `meter`a seviye yazan bir ses karışımı döndürür.
-+ (nullable AVAudioMix *)audioMixForTrack:(AVAssetTrack *)track
+/// `track` verilmezse karışım belirli bir parçaya bağlanmaz.
++ (nullable AVAudioMix *)audioMixForTrack:(nullable AVAssetTrack *)track
                                     meter:(NRLevelMeter *)meter NS_SWIFT_NAME(makeAudioMix(track:meter:));
 
 @end

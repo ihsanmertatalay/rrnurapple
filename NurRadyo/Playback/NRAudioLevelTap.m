@@ -11,6 +11,7 @@ typedef struct {
     _Atomic(float) level;
     _Atomic(uint64_t) updatedAtNs;
     _Atomic(uint64_t) bufferCount;
+    _Atomic(uint64_t) prepareCount;
 } NRLevelStorage;
 
 static const uint64_t NRLevelStaleNs = 250ull * 1000ull * 1000ull;
@@ -56,11 +57,17 @@ static uint64_t NRNowNs(void) {
     return atomic_load_explicit(&_storage->bufferCount, memory_order_relaxed);
 }
 
+- (uint64_t)prepareCount {
+    if (_storage == NULL) { return 0; }
+    return atomic_load_explicit(&_storage->prepareCount, memory_order_relaxed);
+}
+
 - (void)reset {
     if (_storage == NULL) { return; }
     atomic_store_explicit(&_storage->level, 0, memory_order_relaxed);
     atomic_store_explicit(&_storage->updatedAtNs, 0, memory_order_relaxed);
     atomic_store_explicit(&_storage->bufferCount, 0, memory_order_relaxed);
+    atomic_store_explicit(&_storage->prepareCount, 0, memory_order_relaxed);
 }
 
 @end
@@ -91,6 +98,9 @@ static void NRTapPrepare(MTAudioProcessingTapRef tap, CMItemCount maxFrames, con
     if (context == NULL || processingFormat == NULL) { return; }
     context->format = *processingFormat;
     context->prepared = true;
+    if (context->storage != NULL) {
+        atomic_fetch_add_explicit(&context->storage->prepareCount, 1, memory_order_relaxed);
+    }
 }
 
 static void NRTapUnprepare(MTAudioProcessingTapRef tap) {
@@ -162,7 +172,7 @@ static void NRTapProcess(MTAudioProcessingTapRef tap,
 
 @implementation NRAudioLevelTap
 
-+ (nullable AVAudioMix *)audioMixForTrack:(AVAssetTrack *)track meter:(NRLevelMeter *)meter {
++ (nullable AVAudioMix *)audioMixForTrack:(nullable AVAssetTrack *)track meter:(NRLevelMeter *)meter {
     NRTapContext *context = calloc(1, sizeof(NRTapContext));
     if (context == NULL) { return nil; }
     context->meter = CFBridgingRetain(meter);

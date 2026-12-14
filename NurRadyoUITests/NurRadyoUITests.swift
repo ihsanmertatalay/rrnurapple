@@ -1,15 +1,7 @@
 import XCTest
 
 /// Arayüz akışları. Uygulama sabit içerikle açılır; sonuçlar ağa ve yayına bağlı değildir.
-final class NurRadyoUITests: XCTestCase {
-    override func setUp() {
-        continueAfterFailure = false
-    }
-
-    override func tearDown() {
-        XCUIDevice.shared.orientation = .portrait
-    }
-
+final class NurRadyoUITests: UITestCase {
     func testMainScreenAndPlayback() {
         let app = launchWithFixtures()
         assertExists(app.element("radioTitle"))
@@ -50,7 +42,8 @@ final class NurRadyoUITests: XCTestCase {
         // Yayın kapalıyken zamanlayıcı bunu söyler
         app.buttons["menuButton"].tap()
         app.buttons["menuTimer"].tap()
-        assertExists(app.staticTexts["Yayın şu an kapalı."])
+        assertLabel(app.element("menuTitle"), "label == %@", "Zamanlayıcı")
+        assertLabel(app.element("timerBroadcastOff"), "label == %@", "Yayın şu an kapalı.")
     }
 
     func testMenuNavigation() {

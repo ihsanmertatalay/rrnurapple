@@ -74,7 +74,7 @@ struct ContactView: View {
                         .accessibilityLabel(Strings.contactMessage)
                         .accessibilityIdentifier("contactMessage")
                 }
-                Text("\(model.message.count)/\(ContactFormModel.Limits.message)")
+                Text(verbatim: "\(model.message.count)/\(ContactFormModel.Limits.message)")
                     .font(.rem(0.75))
                     .monospacedDigit()
                     .foregroundColor(Color.white.opacity(0.4))
