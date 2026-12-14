@@ -1,0 +1,22 @@
+name: Probe
+on:
+  push:
+    paths: ['.github/workflows/probe.yml']
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 5
+    steps:
+      - name: Info
+        run: |
+          sw_vers
+          ls /Applications | grep -i xcode
+          xcodebuild -version
+          xcrun simctl list runtimes
+          xcrun simctl list devicetypes | grep -i -E 'iphone|ipad' | tail -25
+          which xcodegen fastlane swiftlint || true
+          echo "::notice title=${{ matrix.os }}::$(sw_vers -productVersion) | $(ls /Applications | grep -i xcode | tr '\n' ' ') | default $(xcodebuild -version | tr '\n' ' ') | $(xcrun simctl list runtimes | grep -i ios | tr '\n' ';')"
