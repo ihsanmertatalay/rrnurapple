@@ -1,0 +1,30 @@
+name: Apple hesabını denetle
+
+# GitHub sırlarının doğru girildiğini ve App Store Connect'teki kayıtların hazır olduğunu doğrular.
+# Linux'ta birkaç saniyede biter (macOS dakikası harcamaz). Elle başlatılır:
+#   GitHub → Actions → "Apple hesabını denetle" → Run workflow
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'claude/**']
+    paths:
+      - 'scripts/asc-check.py'
+      - '.github/workflows/apple-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Hesap ve kayıtlar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Denetle
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 scripts/asc-check.py

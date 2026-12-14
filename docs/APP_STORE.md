@@ -41,6 +41,14 @@ Depo → *Settings* → *Secrets and variables* → *Actions* → *New repositor
 Bu değerleri sohbet ya da e-posta ile paylaşmayın; yalnızca GitHub'ın sır alanına yapıştırın.
 Sırlar kaydedildikten sonra kimse (GitHub dahil) içeriğini göremez, yalnızca iş akışı kullanabilir.
 
+### Bağlantıyı denetleyin
+
+GitHub → *Actions* → **Apple hesabını denetle** → *Run workflow*
+
+Birkaç saniyede biter ve dört sırrın doğru girildiğini, anahtarın geçerli olduğunu, uygulama
+kaydının ve paket kimliğinin bulunduğunu satır satır yazar. Bir şey eksikse ne yapılacağını söyler.
+Aynı denetim yükleme iş akışının ilk adımıdır; eksik varsa derleme başlamadan durur.
+
 ## 3. Yükleme
 
 GitHub → *Actions* → **App Store'a gönder** → *Run workflow*

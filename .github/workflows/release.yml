@@ -36,13 +36,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Sırları denetle
-        run: |
-          missing=0
-          for name in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
-            if [ -z "${!name}" ]; then echo "::error::Eksik depo sırrı: $name"; missing=1; fi
-          done
-          exit $missing
+      - name: Hesabı ve kayıtları denetle
+        # Uzun süren derlemeden önce: sırlar doğru mu, uygulama kaydı var mı?
+        run: python3 scripts/asc-check.py
 
       - name: API anahtarını hazırla
         run: |
