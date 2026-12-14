@@ -4,8 +4,9 @@ Bu belge, uygulamayı **Mac ya da Xcode olmadan** App Store'a göndermek için g
 Derleme, imzalama ve yükleme GitHub Actions üzerinde yapılır; sizin yapmanız gerekenler Apple
 hesabı tarafındaki birkaç adım ve GitHub'a dört sır (secret) eklemektir.
 
-> **Durum:** Yayın iş akışı (`.github/workflows/release.yml`) hazır, ancak Apple hesabı bilgileri
-> olmadan denenemedi. İlk çalıştırmada bir hata çıkarsa günlükteki iletiye göre düzeltilir.
+> **Durum:** Yayın iş akışı (`.github/workflows/release.yml`) Apple hesabıyla çalıştırıldı;
+> 1.0.0 (101) derlemesi imzalanıp App Store Connect'e yüklendi. Mağaza metinlerini yükleme ve
+> incelemeye gönderme adımları henüz denenmedi.
 
 ## 1. Apple tarafında yapılacaklar (bir kez)
 
