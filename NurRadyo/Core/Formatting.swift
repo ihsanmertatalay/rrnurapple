@@ -90,6 +90,48 @@ enum ListenerMath {
         return min(max(value, 5), 100)
     }
 
+    /// Konuşma ritmine benzeyen ses seviyesi (0…~0,8). Canlı yayının ses örneklerine erişilemediği
+    /// için dalga grafiği bununla çizilir: heceleri, kelimeleri ve nefes araları olan, aynı an için
+    /// hep aynı değeri veren bir zarf. `time` saniye cinsindendir.
+    static func speechLikeLevel(at time: Double) -> Float {
+        guard time.isFinite, abs(time) < 1e12 else { return 0 }
+        let drift = smoothNoise(time * 0.19, seed: 11)     // okuyuşun genel yüksekliği
+        let pause = smoothNoise(time * 0.9, seed: 53)      // nefes araları
+        let word = smoothNoise(time * 2.6, seed: 23)
+        let syllable = smoothNoise(time * 6.7, seed: 37)
+        let fine = smoothNoise(time * 17.0, seed: 71)
+        let gate = smoothStep(0.08, 0.20, pause)
+        var loudness = (0.33 + 0.25 * drift) + 0.45 * (word - 0.5) + 0.40 * (syllable - 0.5) + 0.22 * (fine - 0.5)
+        loudness = min(max(loudness, 0.06), 0.95) * gate
+        // `levelToPercent` logaritmiktir; çubuk yüksekliği "loudness" ile doğru orantılı olsun
+        return Float((pow(101, loudness) - 1) / 100)
+    }
+
+    private static func smoothStep(_ low: Double, _ high: Double, _ value: Double) -> Double {
+        let t = min(max((value - low) / (high - low), 0), 1)
+        return t * t * (3 - 2 * t)
+    }
+
+    /// Tam sayı noktalarında rastgele (ama tekrarlanabilir) değerler arasında yumuşak geçiş; 0…1.
+    private static func smoothNoise(_ x: Double, seed: UInt64) -> Double {
+        let base = x.rounded(.down)
+        let fraction = x - base
+        let index = UInt64(bitPattern: Int64(base))
+        let a = latticeValue(index, seed: seed)
+        let b = latticeValue(index &+ 1, seed: seed)
+        let t = fraction * fraction * (3 - 2 * fraction)
+        return a + (b - a) * t
+    }
+
+    private static func latticeValue(_ index: UInt64, seed: UInt64) -> Double {
+        // SplitMix64 karıştırıcısı
+        var z = index &+ seed &* 0x9E37_79B9_7F4A_7C15
+        z = (z ^ (z >> 30)) &* 0xBF58_476D_1CE4_E5B9
+        z = (z ^ (z >> 27)) &* 0x94D0_49BB_1331_11EB
+        z ^= z >> 31
+        return Double(z >> 11) / Double(1 << 53)
+    }
+
     /// Ses çubuğu 0,1 adımlarla ilerler.
     static func snapVolume(_ value: Double) -> Double {
         (min(max(value, 0), 1) * 10).rounded() / 10

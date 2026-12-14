@@ -64,24 +64,6 @@ final class LiveServerTests: XCTestCase {
         let state = try await api.radioState(nowMs: RadioStore.nowMs())
         try XCTSkipUnless(state.isPlaying, "Yayın şu an kapalı")
 
-        let first = try await playLive(tracklessTap: false)
-        XCTAssertTrue(first.started, "canlı yayın 45 sn içinde çalmaya başlamalı")
-        XCTAssertGreaterThan(first.advanced, 4, "ses 6 sn'de en az 4 sn ilerlemeli")
-
-        // Ses seviyesi ölçümü akış türüne bağlıdır: çalışmazsa dalga grafiği yapay seviyeyle çizilir.
-        // Burada yalnızca hangi yolun veri verdiği günlüğe yazılır.
-        if first.tapBuffers == 0 {
-            _ = try await playLive(tracklessTap: true)
-        }
-    }
-
-    private struct LiveRun {
-        var started: Bool
-        var advanced: Double
-        var tapBuffers: UInt64
-    }
-
-    private func playLive(tracklessTap: Bool) async throws -> LiveRun {
         let suite = "nurradyo.live-test"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
         defaults.removePersistentDomain(forName: suite)
@@ -93,7 +75,6 @@ final class LiveServerTests: XCTestCase {
             appName: "Test",
             defaults: defaults
         )
-        player.allowsTracklessLevelTap = tracklessTap
         player.startPlayback()
         defer { player.stop() }
         XCTAssertTrue(player.isPlaying, "radyo açılmalı")
@@ -103,8 +84,7 @@ final class LiveServerTests: XCTestCase {
             try await Task.sleep(nanoseconds: 200_000_000)
         }
         let startup = Date().timeIntervalSince(begin)
-        let started = player.diagnostics.isLivePlaying
-        if started { XCTAssertFalse(player.isBuffering) }
+        XCTAssertTrue(player.diagnostics.isLivePlaying, "canlı yayın 45 sn içinde çalmaya başlamalı")
 
         let before = player.diagnostics.position
         var peak: Float = 0
@@ -112,16 +92,14 @@ final class LiveServerTests: XCTestCase {
             try await Task.sleep(nanoseconds: 100_000_000)
             peak = max(peak, player.currentLevel())
         }
-        let after = player.diagnostics
-        let advanced = after.position - before
-        print("NURRADYO-LIVE trackless=\(tracklessTap) startup=\(String(format: "%.1f", startup))s "
-            + "advanced=\(String(format: "%.2f", advanced))s tapMode=\(after.levelTapMode.rawValue) "
-            + "tapPrepares=\(after.levelTapPrepares) tapBuffers=\(after.processedLevelBuffers) "
-            + "itemTracks=\(after.itemTrackCount) audioAssetTracks=\(after.itemAudioAssetTracks) "
+        let advanced = player.diagnostics.position - before
+        print("NURRADYO-LIVE startup=\(String(format: "%.1f", startup))s advanced=\(String(format: "%.2f", advanced))s "
             + "peakLevel=\(peak) bufferedAhead=\(player.bufferedAhead)")
+        XCTAssertGreaterThan(advanced, 4, "ses 6 sn'de en az 4 sn ilerlemeli")
+        XCTAssertFalse(player.isBuffering, "ses gelirken \"bağlanıyor\" durumu kalmamalı")
+        XCTAssertGreaterThan(peak, 0, "ses gelirken dalga grafiği hareket etmeli")
 
         player.stop()
         XCTAssertFalse(player.isPlaying)
-        return LiveRun(started: started, advanced: advanced, tapBuffers: after.processedLevelBuffers)
     }
 }

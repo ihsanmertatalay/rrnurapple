@@ -52,10 +52,21 @@ private struct ViewportKey: EnvironmentKey {
     static let defaultValue = Viewport(width: 400, height: 800)
 }
 
+private struct MotionPausedKey: EnvironmentKey {
+    static let defaultValue = false
+}
+
 extension EnvironmentValues {
     var viewport: Viewport {
         get { self[ViewportKey.self] }
         set { self[ViewportKey.self] = newValue }
+    }
+
+    /// Ekran başka bir katmanın (menü, resim modu) arkasındayken sürekli animasyonlar durur;
+    /// görünmeyen hareket için işlemci ve pil harcanmaz.
+    var motionPaused: Bool {
+        get { self[MotionPausedKey.self] }
+        set { self[MotionPausedKey.self] = newValue }
     }
 }
 

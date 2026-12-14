@@ -38,7 +38,6 @@ targets:
         PRODUCT_NAME: NurRadyo
         INFOPLIST_FILE: NurRadyo/Resources/Info.plist
         GENERATE_INFOPLIST_FILE: "NO"
-        SWIFT_OBJC_BRIDGING_HEADER: NurRadyo/Playback/NurRadyo-Bridging-Header.h
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         SUPPORTS_MACCATALYST: "NO"

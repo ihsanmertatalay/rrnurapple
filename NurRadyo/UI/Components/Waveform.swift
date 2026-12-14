@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Sağdan sola dolan ses dalgası (web'deki `.audio-waveform`). Yükseklikler oynatıcının çaldığı sesin
-/// gerçek seviyesinden (RMS, logaritmik ölçek) hesaplanır.
+/// Sağdan sola dolan ses dalgası (web'deki `.audio-waveform`). Yükseklikler oynatıcının verdiği
+/// ses seviyesinden (logaritmik ölçek) hesaplanır; bkz. `RadioPlayer.currentLevel()`.
 struct Waveform: View {
     let active: Bool
     let height: CGFloat
@@ -12,6 +12,7 @@ struct Waveform: View {
 
     @StateObject private var model = WaveformModel()
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.motionPaused) private var motionPaused
 
     var body: some View {
         let bars = model.bars
@@ -40,15 +41,18 @@ struct Waveform: View {
         .accessibilityHidden(true)
         .onAppear {
             model.levelProvider = level
-            model.setRunning(active && scenePhase == .active)
+            model.setRunning(active && scenePhase == .active && !motionPaused)
         }
         .onDisappear { model.setRunning(false) }
         .onChange(of: active) { value in
             model.reset()
-            model.setRunning(value && scenePhase == .active)
+            model.setRunning(value && scenePhase == .active && !motionPaused)
         }
         .onChange(of: scenePhase) { phase in
-            model.setRunning(active && phase == .active)
+            model.setRunning(active && phase == .active && !motionPaused)
+        }
+        .onChange(of: motionPaused) { paused in
+            model.setRunning(active && scenePhase == .active && !paused)
         }
     }
 }

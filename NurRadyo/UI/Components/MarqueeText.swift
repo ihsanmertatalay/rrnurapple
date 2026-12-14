@@ -13,6 +13,7 @@ struct MarqueeText: View {
     var fadeEdges = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.motionPaused) private var motionPaused
     @State private var textWidth: CGFloat = 0
     @State private var startDate = Date()
 
@@ -45,7 +46,8 @@ struct MarqueeText: View {
             .hidden()
             .overlay(
                 GeometryReader { proxy in
-                    TimelineView(.animation) { timeline in
+                    // Yazı saniyede en çok 60 kez kaydırılır; ekran örtülüyken durur
+                    TimelineView(.animation(minimumInterval: 1.0 / 60.0, paused: motionPaused)) { timeline in
                         label
                             .lineLimit(1)
                             .fixedSize()

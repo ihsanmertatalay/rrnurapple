@@ -33,7 +33,6 @@ final class RadioPlayer: NSObject, ObservableObject {
     private let demoMode: Bool
 
     private var player: AVPlayer
-    private let liveMeter = NRLevelMeter()
     private var besmele: AVAudioPlayer?
     private var keepAlive: AVAudioPlayer?
     private var sessionConfigured = false
@@ -44,11 +43,6 @@ final class RadioPlayer: NSObject, ObservableObject {
     private var itemTokens: [NSObjectProtocol] = []
     private var sessionTokens: [NSObjectProtocol] = []
     private var cancellables: Set<AnyCancellable> = []
-    private var tapAttached = false
-    private var tapLookupStarted = false
-    private var levelTapMode = LevelTapMode.notAttached
-    /// Akış parça bilgisi vermediğinde dinleme noktasını parçasız takmayı dener (şimdilik yalnızca sınamalarda).
-    var allowsTracklessLevelTap = false
     private var itemHasPlayed = false
 
     // Kesintiler (arama, Siri, başka uygulamanın sesi)
@@ -71,7 +65,6 @@ final class RadioPlayer: NSObject, ObservableObject {
     private var waitingSince: Date?
     private var pausedSince: Date?
     private var outageSince: Date?
-    private var playingSince: Date?
     private var lastPosition = -1.0
     private var lastProgressAt = Date()
 
@@ -139,19 +132,19 @@ final class RadioPlayer: NSObject, ObservableObject {
         return Self.bufferedSeconds(of: item)
     }
 
-    /// Çalan sesin anlık seviyesi (RMS, 0…1). Dalga grafiği her karede bunu okur.
+    /// Dalga grafiğinin her karede okuduğu ses seviyesi (0…1).
+    ///
+    /// Besmele için gerçek seviye ölçülür. Canlı yayında AVPlayer ses örneklerine erişim vermez
+    /// (akış oynatma yolunda dinleme noktası çağrılmaz); bu yüzden yayın çalarken konuşma ritmine
+    /// benzeyen, sesi temsil eden bir seviye üretilir. Ses kısılınca ya da yayın durunca grafik de söner.
     func currentLevel() -> Float {
+        let now = Date().timeIntervalSinceReferenceDate
         #if DEBUG
-        if demoMode { return isPlaying ? Self.syntheticLevel(at: Date()) * Float(volume) : 0 }
+        if demoMode { return isPlaying ? ListenerMath.speechLikeLevel(at: now) * Float(volume) : 0 }
         #endif
         var level: Float = 0
         if player.timeControlStatus == .playing {
-            if liveMeter.processedBufferCount() > 0 {
-                level = liveMeter.currentLevel() * player.volume
-            } else if let since = playingSince, Date().timeIntervalSince(since) > 2 {
-                // Ölçüm alınamıyorsa (bazı ses yollarında olabilir) grafik yine de canlı kalsın
-                level = Self.syntheticLevel(at: Date()) * player.volume
-            }
+            level = ListenerMath.speechLikeLevel(at: now) * player.volume
         }
         if let besmele, besmele.isPlaying {
             besmele.updateMeters()
@@ -186,31 +179,16 @@ final class RadioPlayer: NSObject, ObservableObject {
     struct Diagnostics {
         var isLivePlaying: Bool
         var position: Double
-        var processedLevelBuffers: UInt64
         var hasItem: Bool
         var itemFailed: Bool
-        var levelTapMode: LevelTapMode
-        var levelTapPrepares: UInt64
-        var itemTrackCount: Int
-        var itemAudioAssetTracks: Int
-    }
-
-    /// Ses seviyesi dinleme noktasının hangi yolla takıldığı.
-    enum LevelTapMode: String {
-        case notAttached, itemTrack, assetTrack, trackless
     }
 
     var diagnostics: Diagnostics {
         Diagnostics(
             isLivePlaying: player.timeControlStatus == .playing,
             position: CMTimeGetSeconds(player.currentTime()),
-            processedLevelBuffers: liveMeter.processedBufferCount(),
             hasItem: player.currentItem != nil,
-            itemFailed: player.currentItem?.status == .failed,
-            levelTapMode: levelTapMode,
-            levelTapPrepares: liveMeter.prepareCount(),
-            itemTrackCount: player.currentItem?.tracks.count ?? 0,
-            itemAudioAssetTracks: player.currentItem?.tracks.filter { $0.assetTrack?.mediaType == .audio }.count ?? 0
+            itemFailed: player.currentItem?.status == .failed
         )
     }
 
@@ -299,14 +277,12 @@ final class RadioPlayer: NSObject, ObservableObject {
             pendingFadeIn = true
             player.volume = 0
         }
-        liveMeter.reset()
         let item = AVPlayerItem(url: streamURL())
         observe(item)
         player.replaceCurrentItem(with: item)
         let now = Date()
         waitingSince = now
         pausedSince = nil
-        playingSince = nil
         lastPosition = -1
         lastProgressAt = now
         if isPlaying, interruptSince == nil { player.play() }
@@ -341,12 +317,6 @@ final class RadioPlayer: NSObject, ObservableObject {
                     self.itemStatusChanged(observed)
                 }
             },
-            item.observe(\.tracks, options: [.new]) { [weak self] observed, _ in
-                Task { @MainActor [weak self, weak observed] in
-                    guard let self, let observed else { return }
-                    self.attachLevelTapIfPossible(observed)
-                }
-            },
         ]
         let center = NotificationCenter.default
         let names: [Notification.Name] = [.AVPlayerItemFailedToPlayToEndTime, .AVPlayerItemDidPlayToEndTime]
@@ -365,60 +335,18 @@ final class RadioPlayer: NSObject, ObservableObject {
         itemObservations = []
         itemTokens.forEach { NotificationCenter.default.removeObserver($0) }
         itemTokens = []
-        tapAttached = false
-        tapLookupStarted = false
-        levelTapMode = .notAttached
         itemHasPlayed = false
     }
 
     private func itemStatusChanged(_ item: AVPlayerItem) {
         guard item === player.currentItem else { return }
-        switch item.status {
-        case .readyToPlay:
-            attachLevelTapIfPossible(item)
-        case .failed:
-            scheduleReconnect()
-        default:
-            break
-        }
+        if item.status == .failed { scheduleReconnect() }
     }
 
     /// Sunucu akışı kapattı ya da akış hata verdi: canlı yayında "son" yoktur, yeniden bağlan.
     private func itemEnded(_ item: AVPlayerItem) {
         guard item === player.currentItem else { return }
         scheduleReconnect()
-    }
-
-    /// Dalga grafiği için gerçek ses seviyesini ölçen dinleme noktasını tak.
-    private func attachLevelTapIfPossible(_ item: AVPlayerItem) {
-        guard !tapAttached, item === player.currentItem, item.status == .readyToPlay else { return }
-        let itemTrack = item.tracks
-            .compactMap { $0.assetTrack }
-            .first { $0.mediaType == .audio }
-        if let itemTrack {
-            attachLevelTap(to: item, track: itemTrack, mode: .itemTrack)
-            return
-        }
-        // Canlı akışlarda oynatıcı parçayı vermeyebilir: kaynağın kendisine sor
-        guard !tapLookupStarted else { return }
-        tapLookupStarted = true
-        let asset = item.asset
-        Task { @MainActor [weak self, weak item] in
-            let assetTrack = try? await asset.loadTracks(withMediaType: .audio).first
-            guard let self, let item, item === self.player.currentItem, !self.tapAttached else { return }
-            if let assetTrack {
-                self.attachLevelTap(to: item, track: assetTrack, mode: .assetTrack)
-            } else if self.allowsTracklessLevelTap {
-                self.attachLevelTap(to: item, track: nil, mode: .trackless)
-            }
-        }
-    }
-
-    private func attachLevelTap(to item: AVPlayerItem, track: AVAssetTrack?, mode: LevelTapMode) {
-        guard let mix = NRAudioLevelTap.makeAudioMix(track: track, meter: liveMeter) else { return }
-        item.audioMix = mix
-        tapAttached = true
-        levelTapMode = mode
     }
 
     private func playerStateChanged() {
@@ -429,16 +357,14 @@ final class RadioPlayer: NSObject, ObservableObject {
             pausedSince = nil
             outageSince = nil
             itemHasPlayed = true
-            if playingSince == nil { playingSince = Date() }
             if pendingFadeIn {
                 pendingFadeIn = false
                 fadeIn()
             }
         case .waitingToPlayAtSpecifiedRate:
             if waitingSince == nil { waitingSince = Date() }
-            playingSince = nil
         case .paused:
-            playingSince = nil
+            break
         @unknown default:
             break
         }
@@ -824,13 +750,6 @@ final class RadioPlayer: NSObject, ObservableObject {
         append32(dataSize)
         data.append(Data(count: Int(dataSize)))
         return data
-    }
-
-    /// Ölçüm yokken dalga grafiğini canlı tutan yumuşak, tekrarlanabilir seviye.
-    private static func syntheticLevel(at date: Date) -> Float {
-        let t = date.timeIntervalSinceReferenceDate
-        let value = 0.11 + 0.06 * sin(t * 2.3) + 0.045 * sin(t * 6.1 + 1.3) + 0.03 * sin(t * 13.7 + 0.4)
-        return Float(max(0.01, value))
     }
 
     // MARK: - Kilit ekranı ve uzaktan kumandalar

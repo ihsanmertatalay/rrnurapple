@@ -71,9 +71,15 @@ jobs:
         if: success() || failure()
         run: scripts/ci-test.sh "$IPHONE" iphone -only-testing:NurRadyoUITests
 
+      - name: İşlemci kullanımı (boşta)
+        if: success() || failure()
+        run: scripts/ci-cpu.sh "$IPHONE"
+
       - name: Arayüz testleri (iPad)
         if: env.FULL == 'true' && (success() || failure())
         run: |
+          # İki simülatör aynı anda çalışırsa testler yavaşlar ve takılır
+          xcrun simctl shutdown "$IPHONE" || true
           IPAD=$(scripts/ci-simulator.sh NR-iPad 'iPad Pro 13-inch (M5)|iPad Pro 13-inch (M4)')
           xcrun simctl boot "$IPAD" || true
           scripts/ci-test.sh "$IPAD" ipad -only-testing:NurRadyoUITests

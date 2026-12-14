@@ -16,7 +16,7 @@ aynı tasarımı ve aynı davranışı kullanır.
 - Arama, Siri, bildirim sesi gibi kesintilerden sonra devam; uzun kesintiden sonra güncel yayına
   geçiş ve sesin yumuşak açılması
 - Kulaklık çıkınca / araç bağlantısı kopunca durma
-- Çalan sesin gerçek seviyesinden çizilen dalga grafiği
+- Yayın çalarken hareket eden dalga grafiği (besmelede gerçek ses seviyesi)
 - Okuyan, eser adı, kalan süre, dinleyici sayısı; Socket.IO ile anlık güncelleme
 - Uyku zamanlayıcısı (15 dk · 30 dk · 2 saat · özel süre, +15 dk, ses kısılarak kapanma)
 - Resim modu (slaytlar), okuyanlar, hakkında, "Bize Ulaşın" formu, kayan duyurular
@@ -30,7 +30,7 @@ NurRadyo/
   App/        Uygulama girişi, bağımlılıkların kurulumu, metinler
   Core/       Ağ modelleri, REST istemcisi, Socket.IO çözümleyici, hesaplar (Linux'ta da derlenir)
   Data/       Yayın durumu deposu, soket bağlantısı, önbellek, ağ izleyici, resim yükleyici
-  Playback/   Oynatıcı (AVPlayer), ses seviyesi ölçümü (Objective-C), uyku zamanlayıcısı
+  Playback/   Oynatıcı (AVPlayer), uyku zamanlayıcısı
   UI/         SwiftUI ekranları ve bileşenleri
   Resources/  İkon, renkler, besmele sesi, Info.plist, gizlilik bildirimi
 NurRadyoTests/     Birim testleri + gerçek sunucuya karşı uçtan uca testler
@@ -78,3 +78,9 @@ xcodegen generate
   (App Store kuralı 2.3.10; `LinkRules.isHiddenOnIOS`).
 - Hakkında sayfasında gizlilik politikası bağlantısı ve sürüm numarası vardır.
 - Radyo açıkken bağlantı bekleniyorsa oynat düğmesinin çevresinde dönen bir halka görünür.
+- Dalga grafiği canlı yayında sesin gerçek seviyesini ölçmez. iOS'un oynatıcısı (AVPlayer) canlı
+  akışın ses örneklerine erişim vermiyor (iOS 18 ve 26'da sınandı). Yayının kesintisiz çalması
+  öncelikli olduğu için AVPlayer korunmuş, grafik konuşma ritmine benzeyen bir eğriyle
+  çizilmiştir (`ListenerMath.speechLikeLevel`). Gerçek seviye için akışı uygulamanın kendisinin
+  çözmesi (AVAudioEngine) gerekir; bu, gerçek cihazda uzun süre sınanmadan yapılmamalıdır.
+- Menü ya da resim modu açıkken arkadaki kayan yazılar ve dalga grafiği durur (pil tasarrufu).

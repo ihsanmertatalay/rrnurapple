@@ -83,6 +83,28 @@ final class HelpersTests: XCTestCase {
         XCTAssertEqual(ListenerMath.snapVolume(7), 1)
     }
 
+    func testSpeechLikeLevelLooksLikeSpeech() {
+        let start = 800_000_000.0
+        let levels = (0..<2400).map { ListenerMath.speechLikeLevel(at: start + Double($0) * 0.05) }
+        XCTAssertTrue(levels.allSatisfy { $0.isFinite && $0 >= 0 && $0 <= 1 })
+        // Aynı an için hep aynı değer
+        XCTAssertEqual(ListenerMath.speechLikeLevel(at: start + 1.25), ListenerMath.speechLikeLevel(at: start + 1.25))
+        let percents = levels.map(ListenerMath.levelToPercent)
+        let silent = percents.filter { $0 <= 6 }.count
+        let loud = percents.filter { $0 >= 55 }.count
+        // İki dakikada hem nefes araları hem yüksek heceler bulunur; çoğu zaman ses vardır
+        XCTAssertGreaterThan(silent, 20)
+        XCTAssertLessThan(silent, 600)
+        XCTAssertGreaterThan(loud, 100)
+        let mean = percents.reduce(0, +) / Float(percents.count)
+        XCTAssertTrue((25...60).contains(mean), "ortalama çubuk yüksekliği: \(mean)")
+        // Komşu çubuklar arasında sıçrama olmaz (eğri yumuşaktır)
+        let biggestStep = zip(percents, percents.dropFirst()).map { abs($0 - $1) }.max() ?? 0
+        XCTAssertLessThan(biggestStep, 45)
+        XCTAssertEqual(ListenerMath.speechLikeLevel(at: .nan), 0)
+        XCTAssertEqual(ListenerMath.speechLikeLevel(at: .infinity), 0)
+    }
+
     func testEmailValidation() {
         XCTAssertTrue(Validation.isValidEmail("ali@example.com"))
         XCTAssertTrue(Validation.isValidEmail("a.b+c@alt.example.com.tr"))

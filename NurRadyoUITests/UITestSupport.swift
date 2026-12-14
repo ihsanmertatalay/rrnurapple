@@ -77,9 +77,20 @@ extension XCTestCase {
         file: StaticString = #filePath,
         line: UInt = #line
     ) {
-        let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: element)
-        let result = XCTWaiter().wait(for: [expectation], timeout: timeout)
-        XCTAssertEqual(result, .completed, "öğe hâlâ ekranda: \(element)", file: file, line: line)
+        // Yavaş simülatörlerde tek bir sorgu saniyeler sürebilir: süre dolsa da son bir kez bakılır
+        let deadline = Date().addingTimeInterval(timeout)
+        var gone = !element.exists
+        while !gone, Date() < deadline {
+            Thread.sleep(forTimeInterval: 0.25)
+            gone = !element.exists
+        }
+        XCTAssertTrue(gone, "öğe hâlâ ekranda: \(element)", file: file, line: line)
+    }
+
+    /// Öğe görünene kadar bekleyip dokunur.
+    func tap(_ element: XCUIElement, timeout: TimeInterval = 8, file: StaticString = #filePath, line: UInt = #line) {
+        assertExists(element, timeout: timeout, file: file, line: line)
+        element.tap()
     }
 
     /// Öğenin etiketi verilen koşulu sağlayana kadar bekler (ör. `label == "Durdur"`).

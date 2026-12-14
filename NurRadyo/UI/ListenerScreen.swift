@@ -26,6 +26,7 @@ struct ListenerScreen: View {
                 }
                 .frame(width: proxy.size.width, height: proxy.size.height)
                 .environment(\.viewport, viewport)
+                .environment(\.motionPaused, menuOpen || slideshowOpen)
                 // Menü açıkken arkadaki ekran bulanıklaşır (backdrop-filter: blur(8px))
                 .blur(radius: menuOpen ? 8 : 0)
                 .accessibilityHidden(menuOpen || slideshowOpen)
