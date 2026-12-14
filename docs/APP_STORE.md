@@ -91,15 +91,11 @@ Uygulamada izleme, reklam ve analiz yoktur. Tek veri girişi isteğe bağlı "Bi
 
 (Uygulamadaki `PrivacyInfo.xcprivacy` dosyası da bu şekilde doldurulmuştur.)
 
-> **Gizlilik politikası güncellenmeli.** <https://nurradyo.com/privacy-policy> sayfasında
-> "hiçbir kişisel veri toplanmaz, e-posta istenmez" yazıyor; oysa sitede ve uygulamada iletişim
-> formu var. Apple inceleme sırasında politika ile uygulamayı karşılaştırır. "Toplanan Veriler"
-> bölümüne şuna benzer bir paragraf eklenmesi yeterlidir:
->
-> *"Bize Ulaşın formunu kullanırsanız yazdığınız mesaj ile isteğe bağlı olarak verdiğiniz ad,
-> e-posta ve telefon bilgisi sunucumuzda saklanır ve yalnızca mesajınızı değerlendirmek ve size
-> dönüş yapmak için kullanılır; üçüncü taraflarla paylaşılmaz. Silinmesini istediğinizde aynı
-> form üzerinden bize bildirebilirsiniz."*
+> **Gizlilik politikası:** `rrnur` deposundaki `src/pages/PrivacyPolicy.js` iletişim formunu
+> (mesaj, isteğe bağlı ad / e-posta / telefon ve kötüye kullanıma karşı kaydedilen IP adresi),
+> web sitesindeki Google Analytics'i ve KVKK haklarını anlatacak şekilde güncellendi
+> (`claude/jolly-mayer-go1yop` dalı). İncelemeye göndermeden önce bu değişikliğin `master`a
+> alınıp sunucuda yayınlanmış olması gerekir (bkz. `rrnur/HETZNER_KURULUM.md`, "Güncelleme Yapmak İçin").
 
 ### Diğer alanlar
 
