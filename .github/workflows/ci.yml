@@ -1,0 +1,146 @@
+name: CI
+
+# Uygulamayı macOS'ta derler; birim testlerini ve arayüz testlerini iPhone simülatöründe çalıştırır.
+# Depo özelse macOS dakikaları 10 kat sayıldığından yalnızca kod değişince çalışır.
+# Commit iletisine "[ci full]" yazılırsa (ya da elle başlatılırsa) iPad ve iOS 18 de sınanır.
+on:
+  push:
+    branches: [main, 'claude/**']
+    paths:
+      - 'NurRadyo/**'
+      - 'NurRadyoTests/**'
+      - 'NurRadyoUITests/**'
+      - 'NurRadyo.xcodeproj/**'
+      - 'project.yml'
+      - 'scripts/ci-*'
+      - '.github/workflows/ci.yml'
+  workflow_dispatch:
+    inputs:
+      full:
+        description: iPad ve iOS 18 de sınansın
+        type: boolean
+        default: true
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  FULL: ${{ github.event_name == 'workflow_dispatch' && inputs.full || contains(github.event.head_commit.message, '[ci full]') }}
+  LOG_SHOTS: ${{ contains(github.event.head_commit.message, '[ci shots]') }}
+
+jobs:
+  test:
+    name: Derle ve sına (iOS 26)
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ortam
+        run: |
+          xcodebuild -version
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          echo "IPHONE=$(scripts/ci-simulator.sh NR-iPhone 'iPhone 17 Pro Max|iPhone 16 Pro Max')" >> "$GITHUB_ENV"
+
+      - name: Derle
+        run: |
+          set -o pipefail
+          mkdir -p ci-output
+          xcrun simctl boot "$IPHONE" || true
+          xcodebuild build-for-testing \
+            -project NurRadyo.xcodeproj -scheme NurRadyo \
+            -destination "platform=iOS Simulator,id=$IPHONE" \
+            -derivedDataPath build/dd \
+            SWIFT_COMPILATION_MODE=wholemodule COMPILER_INDEX_STORE_ENABLE=NO \
+            > ci-output/build.log 2>&1 || {
+              grep -E "(error|warning): " -A4 ci-output/build.log | head -400
+              echo "::group::Günlüğün son 80 satırı"; tail -80 ci-output/build.log; echo "::endgroup::"
+              exit 1
+            }
+          grep -E "warning: " ci-output/build.log | grep -v "^ld: " | sort -u | head -60 || true
+          grep -E "\*\* TEST BUILD" ci-output/build.log
+
+      - name: Birim testleri
+        run: scripts/ci-test.sh "$IPHONE" iphone-unit -only-testing:NurRadyoTests
+
+      - name: Arayüz testleri (iPhone)
+        if: success() || failure()
+        run: scripts/ci-test.sh "$IPHONE" iphone -only-testing:NurRadyoUITests
+
+      - name: Arayüz testleri (iPad)
+        if: env.FULL == 'true' && (success() || failure())
+        run: |
+          IPAD=$(scripts/ci-simulator.sh NR-iPad 'iPad Pro 13-inch (M5)|iPad Pro 13-inch (M4)')
+          xcrun simctl boot "$IPAD" || true
+          scripts/ci-test.sh "$IPAD" ipad -only-testing:NurRadyoUITests
+
+      - name: Ekran görüntülerini günlüğe yaz
+        if: env.LOG_SHOTS == 'true' && (success() || failure())
+        run: scripts/ci-log-screenshots.sh ci-output
+
+      - name: Çıktıları yükle
+        if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-output
+          path: ci-output
+          retention-days: 14
+
+      - name: Test raporlarını yükle
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcresult
+          path: build/*.xcresult
+          retention-days: 7
+
+  compat:
+    name: Eski sürüm uyumluluğu (iOS 18)
+    if: github.event_name == 'workflow_dispatch' && inputs.full || contains(github.event.head_commit.message, '[ci full]')
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ortam
+        run: |
+          # App Store, iOS 26 SDK'sı ile derleme ister; bu makinedeki en yeni Xcode 26 seçilir
+          XCODE=$(ls -d /Applications/Xcode_26.*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          defaults write com.apple.iphonesimulator ConnectHardwareKeyboard -bool false
+          echo "IPHONE=$(scripts/ci-simulator.sh NR-iPhone-18 'iPhone 16 Pro|iPhone 16' 18.)" >> "$GITHUB_ENV"
+
+      - name: Derle
+        run: |
+          set -o pipefail
+          mkdir -p ci-output
+          xcrun simctl boot "$IPHONE" || true
+          xcodebuild build-for-testing \
+            -project NurRadyo.xcodeproj -scheme NurRadyo \
+            -destination "platform=iOS Simulator,id=$IPHONE" \
+            -derivedDataPath build/dd \
+            SWIFT_COMPILATION_MODE=wholemodule COMPILER_INDEX_STORE_ENABLE=NO \
+            > ci-output/build.log 2>&1 || {
+              grep -E "(error|warning): " -A4 ci-output/build.log | head -400
+              exit 1
+            }
+
+      - name: Testler (iOS 18)
+        run: scripts/ci-test.sh "$IPHONE" ios18
+
+      - name: Ekran görüntülerini günlüğe yaz
+        if: env.LOG_SHOTS == 'true' && (success() || failure())
+        run: scripts/ci-log-screenshots.sh ci-output
+
+      - name: Çıktıları yükle
+        if: success() || failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-output-ios18
+          path: ci-output
+          retention-days: 14

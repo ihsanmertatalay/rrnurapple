@@ -1,0 +1,92 @@
+# Xcode projesi bu dosyadan üretilir:  xcodegen generate
+# (Üretilmiş NurRadyo.xcodeproj da depoda durur; Xcode ile doğrudan açılabilir.)
+name: NurRadyo
+options:
+  bundleIdPrefix: com.nurradyo
+  deploymentTarget:
+    iOS: "16.0"
+  developmentLanguage: tr
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+  groupSortPosition: top
+  xcodeVersion: "26.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+    CLANG_ENABLE_MODULES: "YES"
+    CLANG_ENABLE_OBJC_ARC: "YES"
+    GCC_TREAT_WARNINGS_AS_ERRORS: "NO"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: "YES"
+
+targets:
+  NurRadyo:
+    type: application
+    platform: iOS
+    sources:
+      - path: NurRadyo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nurradyo.radyo
+        PRODUCT_NAME: NurRadyo
+        INFOPLIST_FILE: NurRadyo/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        SWIFT_OBJC_BRIDGING_HEADER: NurRadyo/Playback/NurRadyo-Bridging-Header.h
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        SUPPORTS_MACCATALYST: "NO"
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: "NO"
+        ENABLE_PREVIEWS: "YES"
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks"
+
+  NurRadyoTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: NurRadyoTests
+    dependencies:
+      - target: NurRadyo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nurradyo.radyo.tests
+        GENERATE_INFOPLIST_FILE: "YES"
+
+  NurRadyoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: NurRadyoUITests
+    dependencies:
+      - target: NurRadyo
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nurradyo.radyo.uitests
+        GENERATE_INFOPLIST_FILE: "YES"
+
+schemes:
+  NurRadyo:
+    build:
+      targets:
+        NurRadyo: all
+        NurRadyoTests: [test]
+        NurRadyoUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - NurRadyoTests
+        - NurRadyoUITests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release

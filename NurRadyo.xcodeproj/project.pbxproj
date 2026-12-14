@@ -1,0 +1,791 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		02F0D0C08A7CEC0DD47FC8E8 /* RadioAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B82C66D0168790593B6723B /* RadioAPI.swift */; };
+		0ACA47386EA02A75287CF8EA /* ContactView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0552D60E7D76D8ADF8AAC4C4 /* ContactView.swift */; };
+		0F634954C7C29C6089A2F308 /* ModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A78511BA6E953F6EAB2087 /* ModelsTests.swift */; };
+		11B3ACEC4B029383654B3840 /* BrandIconData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3DC4FB5EB422B782892B17B /* BrandIconData.swift */; };
+		1221C285278B245B8FD42A3C /* Backgrounds.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C9888D32E5435773ADAB31 /* Backgrounds.swift */; };
+		1536692326CC1A1EE95DA66B /* Layouts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D0D47187A09274EBC5DC669 /* Layouts.swift */; };
+		15692979434A278375E58384 /* RemoteImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 915446CC048E4A8980A2D028 /* RemoteImage.swift */; };
+		21E1B84E951729147CA04DEC /* BrandIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 122C059C951FDA23FC89B9B8 /* BrandIconView.swift */; };
+		233D970BF4B7CBFCCC71531C /* ReadersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D11BDBF1F8B083717EA36C27 /* ReadersView.swift */; };
+		321C443CCED08D8361AF7536 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 998088CF6F05015E43589FAD /* PrivacyInfo.xcprivacy */; };
+		324E6DA7AA12DB762B839F4C /* SVGPathTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A46528EB7BDEDDF6B2A1D12B /* SVGPathTests.swift */; };
+		3D1640F9FE2E0CD8130FB9D0 /* RadioStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E627A61EC46358BC829024D8 /* RadioStore.swift */; };
+		4050C5CA71CF021D23D0F361 /* SecondTicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40F5BEC995BD825660C6D38 /* SecondTicker.swift */; };
+		42583E6774BC1422805DFDC4 /* RadioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 30C05D6BF7E64F6DC9B30EFE /* RadioPlayer.swift */; };
+		44B774B6D1A2D625EB188A7B /* MenuOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DB6177872D527A5E8D1B853 /* MenuOverlay.swift */; };
+		473A1431C213A630845FD2EE /* Strings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EAD53225C2ED08B7A454320 /* Strings.swift */; };
+		4E7D0EE88B3A6F8D5F79380F /* NurRadyoUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1AA2C9C91B6777798AE3458 /* NurRadyoUITests.swift */; };
+		54B2C32F3F13F835A9709B9C /* MainMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = D116D62C85BAAF401FFD72A4 /* MainMenu.swift */; };
+		55CDDD349427EB911FE01D69 /* besmele.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = E2344DB03D2383098F475E2A /* besmele.mp3 */; };
+		5887A8750F8272E3A990655E /* PlayButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCB6DA04F52260FFA20711F /* PlayButton.swift */; };
+		5BEDE9E6898E1B0589897395 /* ContactFormModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EF827A0FA2BC6C083C8DB4B /* ContactFormModel.swift */; };
+		5DE8372052B8BBD7A3FB203E /* Waveform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC448778A5801A8C8BFF95A /* Waveform.swift */; };
+		62699A786781777F3914E663 /* MarqueeText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753177B1326B9404047644D3 /* MarqueeText.swift */; };
+		6AB94BA5D2A847875DFACAAB /* NRAudioLevelTap.m in Sources */ = {isa = PBXBuildFile; fileRef = 5E0A3A627562FDB2747BC12D /* NRAudioLevelTap.m */; };
+		6CC8216648C9939A16FB26A7 /* RadioStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62711EF64D53452630CECF89 /* RadioStoreTests.swift */; };
+		761B0854B0AEF46956B97B4C /* HelpersTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C18716A481B2D988A56BBDB /* HelpersTests.swift */; };
+		78782013D235FE75A61ADA25 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45041F25701BBD60BFD091F1 /* AppEnvironment.swift */; };
+		793A0D315254304BA4E373C9 /* VolumeControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86479C6DE089FA6190311752 /* VolumeControl.swift */; };
+		7B7B9BC7FD0A5E9C2D291725 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AD0FB2FAE7DE928EFF4B35BA /* Assets.xcassets */; };
+		8C046BB7FAE6F4460CD1EA93 /* ListenerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19BA87A47A462069A2E3B117 /* ListenerScreen.swift */; };
+		8F4B6E8C7EEF34495D7882BF /* StoreScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6378B400EBCC4F46ADA189A /* StoreScreenshotTests.swift */; };
+		8FECD5FC355B76BE575EC15C /* NetworkMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BFD6880F85DC5D3A43D294A /* NetworkMonitor.swift */; };
+		9172A87A9E63C3564CAEF21D /* SocketProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8192761FE0600936771A269 /* SocketProtocol.swift */; };
+		92EC97B385E9975F4CF53297 /* RadioSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69B72512CE0DBA068B77840F /* RadioSocket.swift */; };
+		93642ECEC7D9BAD0C848683E /* UITestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 740E7532DFD2C0663478D918 /* UITestSupport.swift */; };
+		964EF0202A9711348DF57F90 /* LiveServerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B6F8BF243B8776BA326BF482 /* LiveServerTests.swift */; };
+		97C48F0BE8F80048E4B169A7 /* NurRadyoApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4CB2639785A37DC157727B15 /* NurRadyoApp.swift */; };
+		9B7E927B62A4150BB7EEFAA1 /* Slideshow.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD3F306C3755F448F19575A9 /* Slideshow.swift */; };
+		9FA92AE498D8D2240B6C9616 /* SleepTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FFA7D561FAE801C949C7C97 /* SleepTimer.swift */; };
+		A18FD36B416D64CB2DBEE261 /* SocketProtocolTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 320639D1D128023D50DBEAB5 /* SocketProtocolTests.swift */; };
+		A2CE4CBDDDB19FF9DE00C254 /* RadioAPITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C48EAB61D68705D9EFA4677 /* RadioAPITests.swift */; };
+		B4A0968987DCBE5190917CA2 /* TimerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2236A574E7F8E0B234E3847 /* TimerView.swift */; };
+		B4ABF86EAD391985C08AB08E /* SVGPath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 450F0B7BAE2F7EC00B815E71 /* SVGPath.swift */; };
+		D1151DB514ED096D147385B3 /* ContentCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD3206BE3600A20160D04D22 /* ContentCache.swift */; };
+		D919CB573B04A9FDA3402C66 /* FixtureTransport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97382A0CCDDA40357EA0A86C /* FixtureTransport.swift */; };
+		DBAD76284EFA8E577B344024 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DFE0F66E0648BE2F8129B9C /* Theme.swift */; };
+		E2F2F6ECF4A0788ADD2FC33C /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9EB45371B802F7A17806656 /* Formatting.swift */; };
+		EBACFD5875F121EFE44FE2A2 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5C6B9DE24BBCEBDD27D10FA /* Models.swift */; };
+		F33C4B66E5760E244F3FB42B /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C96969A9E20B7056FA6D03A5 /* AboutView.swift */; };
+		F62D0D651EF819AD9BEF86C4 /* ImageLoader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57994CB8A5D9723DA98FCB20 /* ImageLoader.swift */; };
+		FC4E3309F94EF37DA9944118 /* ContactFormModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F418157E84BA12C9DD0B122 /* ContactFormModelTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0ED051B9D92980A2FFAD06E5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4BABAC668FCA846D26CEC081 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 59AA3A8AB2F2FDAA509D53CC;
+			remoteInfo = NurRadyo;
+		};
+		F71BD8EEC2656088CF4FB552 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 4BABAC668FCA846D26CEC081 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 59AA3A8AB2F2FDAA509D53CC;
+			remoteInfo = NurRadyo;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0552D60E7D76D8ADF8AAC4C4 /* ContactView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactView.swift; sourceTree = "<group>"; };
+		07E07E2A385E8C3080D7D402 /* NurRadyoUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NurRadyoUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0C18716A481B2D988A56BBDB /* HelpersTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HelpersTests.swift; sourceTree = "<group>"; };
+		0C48EAB61D68705D9EFA4677 /* RadioAPITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioAPITests.swift; sourceTree = "<group>"; };
+		0D0D47187A09274EBC5DC669 /* Layouts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Layouts.swift; sourceTree = "<group>"; };
+		0FCC032802401313D4B65656 /* NurRadyo-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "NurRadyo-Bridging-Header.h"; sourceTree = "<group>"; };
+		122C059C951FDA23FC89B9B8 /* BrandIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandIconView.swift; sourceTree = "<group>"; };
+		19BA87A47A462069A2E3B117 /* ListenerScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListenerScreen.swift; sourceTree = "<group>"; };
+		1DB6177872D527A5E8D1B853 /* MenuOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuOverlay.swift; sourceTree = "<group>"; };
+		1EF827A0FA2BC6C083C8DB4B /* ContactFormModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactFormModel.swift; sourceTree = "<group>"; };
+		2EAD53225C2ED08B7A454320 /* Strings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Strings.swift; sourceTree = "<group>"; };
+		30C05D6BF7E64F6DC9B30EFE /* RadioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioPlayer.swift; sourceTree = "<group>"; };
+		320639D1D128023D50DBEAB5 /* SocketProtocolTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocketProtocolTests.swift; sourceTree = "<group>"; };
+		33B55A7949A0CF3174BAD1A6 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		38F72EEC4B694E684FC30F98 /* NurRadyoTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = NurRadyoTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		45041F25701BBD60BFD091F1 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		450F0B7BAE2F7EC00B815E71 /* SVGPath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SVGPath.swift; sourceTree = "<group>"; };
+		4CB2639785A37DC157727B15 /* NurRadyoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurRadyoApp.swift; sourceTree = "<group>"; };
+		50A78511BA6E953F6EAB2087 /* ModelsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelsTests.swift; sourceTree = "<group>"; };
+		57994CB8A5D9723DA98FCB20 /* ImageLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLoader.swift; sourceTree = "<group>"; };
+		57E242CAC8FF55DD3AC29029 /* NurRadyo.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = NurRadyo.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B82C66D0168790593B6723B /* RadioAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioAPI.swift; sourceTree = "<group>"; };
+		5E0A3A627562FDB2747BC12D /* NRAudioLevelTap.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NRAudioLevelTap.m; sourceTree = "<group>"; };
+		62711EF64D53452630CECF89 /* RadioStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioStoreTests.swift; sourceTree = "<group>"; };
+		69B72512CE0DBA068B77840F /* RadioSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioSocket.swift; sourceTree = "<group>"; };
+		740E7532DFD2C0663478D918 /* UITestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UITestSupport.swift; sourceTree = "<group>"; };
+		753177B1326B9404047644D3 /* MarqueeText.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MarqueeText.swift; sourceTree = "<group>"; };
+		7A06B2E80B89D6ADFB44BE64 /* NRAudioLevelTap.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NRAudioLevelTap.h; sourceTree = "<group>"; };
+		7BFD6880F85DC5D3A43D294A /* NetworkMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkMonitor.swift; sourceTree = "<group>"; };
+		7FFA7D561FAE801C949C7C97 /* SleepTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SleepTimer.swift; sourceTree = "<group>"; };
+		86479C6DE089FA6190311752 /* VolumeControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VolumeControl.swift; sourceTree = "<group>"; };
+		8DFE0F66E0648BE2F8129B9C /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		915446CC048E4A8980A2D028 /* RemoteImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RemoteImage.swift; sourceTree = "<group>"; };
+		97382A0CCDDA40357EA0A86C /* FixtureTransport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FixtureTransport.swift; sourceTree = "<group>"; };
+		998088CF6F05015E43589FAD /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		9AC448778A5801A8C8BFF95A /* Waveform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Waveform.swift; sourceTree = "<group>"; };
+		9F418157E84BA12C9DD0B122 /* ContactFormModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactFormModelTests.swift; sourceTree = "<group>"; };
+		A46528EB7BDEDDF6B2A1D12B /* SVGPathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SVGPathTests.swift; sourceTree = "<group>"; };
+		ABCB6DA04F52260FFA20711F /* PlayButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayButton.swift; sourceTree = "<group>"; };
+		AD0FB2FAE7DE928EFF4B35BA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B3DC4FB5EB422B782892B17B /* BrandIconData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandIconData.swift; sourceTree = "<group>"; };
+		B5C6B9DE24BBCEBDD27D10FA /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		B6F8BF243B8776BA326BF482 /* LiveServerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveServerTests.swift; sourceTree = "<group>"; };
+		B8192761FE0600936771A269 /* SocketProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocketProtocol.swift; sourceTree = "<group>"; };
+		C1AA2C9C91B6777798AE3458 /* NurRadyoUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NurRadyoUITests.swift; sourceTree = "<group>"; };
+		C40F5BEC995BD825660C6D38 /* SecondTicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecondTicker.swift; sourceTree = "<group>"; };
+		C6378B400EBCC4F46ADA189A /* StoreScreenshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreScreenshotTests.swift; sourceTree = "<group>"; };
+		C96969A9E20B7056FA6D03A5 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
+		CD3206BE3600A20160D04D22 /* ContentCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentCache.swift; sourceTree = "<group>"; };
+		D116D62C85BAAF401FFD72A4 /* MainMenu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainMenu.swift; sourceTree = "<group>"; };
+		D11BDBF1F8B083717EA36C27 /* ReadersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadersView.swift; sourceTree = "<group>"; };
+		D9EB45371B802F7A17806656 /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatting.swift; sourceTree = "<group>"; };
+		E2236A574E7F8E0B234E3847 /* TimerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerView.swift; sourceTree = "<group>"; };
+		E2344DB03D2383098F475E2A /* besmele.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = besmele.mp3; sourceTree = "<group>"; };
+		E627A61EC46358BC829024D8 /* RadioStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioStore.swift; sourceTree = "<group>"; };
+		F1C9888D32E5435773ADAB31 /* Backgrounds.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Backgrounds.swift; sourceTree = "<group>"; };
+		FD3F306C3755F448F19575A9 /* Slideshow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Slideshow.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1E74F11A82B64F28CD3795FC /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				F1C9888D32E5435773ADAB31 /* Backgrounds.swift */,
+				122C059C951FDA23FC89B9B8 /* BrandIconView.swift */,
+				0D0D47187A09274EBC5DC669 /* Layouts.swift */,
+				753177B1326B9404047644D3 /* MarqueeText.swift */,
+				ABCB6DA04F52260FFA20711F /* PlayButton.swift */,
+				915446CC048E4A8980A2D028 /* RemoteImage.swift */,
+				86479C6DE089FA6190311752 /* VolumeControl.swift */,
+				9AC448778A5801A8C8BFF95A /* Waveform.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		2BA806B362566A7AE2EA24D5 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				B3DC4FB5EB422B782892B17B /* BrandIconData.swift */,
+				D9EB45371B802F7A17806656 /* Formatting.swift */,
+				B5C6B9DE24BBCEBDD27D10FA /* Models.swift */,
+				5B82C66D0168790593B6723B /* RadioAPI.swift */,
+				B8192761FE0600936771A269 /* SocketProtocol.swift */,
+				450F0B7BAE2F7EC00B815E71 /* SVGPath.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		48CA950D5A0747BDC5ABA210 /* Playback */ = {
+			isa = PBXGroup;
+			children = (
+				7A06B2E80B89D6ADFB44BE64 /* NRAudioLevelTap.h */,
+				5E0A3A627562FDB2747BC12D /* NRAudioLevelTap.m */,
+				0FCC032802401313D4B65656 /* NurRadyo-Bridging-Header.h */,
+				30C05D6BF7E64F6DC9B30EFE /* RadioPlayer.swift */,
+				7FFA7D561FAE801C949C7C97 /* SleepTimer.swift */,
+			);
+			path = Playback;
+			sourceTree = "<group>";
+		};
+		50E13AC5CD59F50BA0C01949 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AD0FB2FAE7DE928EFF4B35BA /* Assets.xcassets */,
+				E2344DB03D2383098F475E2A /* besmele.mp3 */,
+				33B55A7949A0CF3174BAD1A6 /* Info.plist */,
+				998088CF6F05015E43589FAD /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		58B59D5D70F6B8C3FB24D0F2 /* NurRadyoTests */ = {
+			isa = PBXGroup;
+			children = (
+				D565448241835B31A3188703 /* App */,
+				760060AB37704E52039F0416 /* Core */,
+			);
+			path = NurRadyoTests;
+			sourceTree = "<group>";
+		};
+		6BF8A3533F5052361DF7065A /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				CD3206BE3600A20160D04D22 /* ContentCache.swift */,
+				57994CB8A5D9723DA98FCB20 /* ImageLoader.swift */,
+				7BFD6880F85DC5D3A43D294A /* NetworkMonitor.swift */,
+				69B72512CE0DBA068B77840F /* RadioSocket.swift */,
+				E627A61EC46358BC829024D8 /* RadioStore.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		6D7CE45D68C7E150D619295B /* App */ = {
+			isa = PBXGroup;
+			children = (
+				45041F25701BBD60BFD091F1 /* AppEnvironment.swift */,
+				1EF827A0FA2BC6C083C8DB4B /* ContactFormModel.swift */,
+				97382A0CCDDA40357EA0A86C /* FixtureTransport.swift */,
+				4CB2639785A37DC157727B15 /* NurRadyoApp.swift */,
+				C40F5BEC995BD825660C6D38 /* SecondTicker.swift */,
+				2EAD53225C2ED08B7A454320 /* Strings.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		760060AB37704E52039F0416 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				0C18716A481B2D988A56BBDB /* HelpersTests.swift */,
+				50A78511BA6E953F6EAB2087 /* ModelsTests.swift */,
+				0C48EAB61D68705D9EFA4677 /* RadioAPITests.swift */,
+				320639D1D128023D50DBEAB5 /* SocketProtocolTests.swift */,
+				A46528EB7BDEDDF6B2A1D12B /* SVGPathTests.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		9400427D9BE5A2D6DCEC353D /* NurRadyo */ = {
+			isa = PBXGroup;
+			children = (
+				6D7CE45D68C7E150D619295B /* App */,
+				2BA806B362566A7AE2EA24D5 /* Core */,
+				6BF8A3533F5052361DF7065A /* Data */,
+				48CA950D5A0747BDC5ABA210 /* Playback */,
+				50E13AC5CD59F50BA0C01949 /* Resources */,
+				968C893BF74B3847425B0E87 /* UI */,
+			);
+			path = NurRadyo;
+			sourceTree = "<group>";
+		};
+		9566DA792DF2730D98CCCD7D /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				57E242CAC8FF55DD3AC29029 /* NurRadyo.app */,
+				38F72EEC4B694E684FC30F98 /* NurRadyoTests.xctest */,
+				07E07E2A385E8C3080D7D402 /* NurRadyoUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		968C893BF74B3847425B0E87 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				1E74F11A82B64F28CD3795FC /* Components */,
+				A9859BFDF9938E0C90719209 /* Menu */,
+				19BA87A47A462069A2E3B117 /* ListenerScreen.swift */,
+				FD3F306C3755F448F19575A9 /* Slideshow.swift */,
+				8DFE0F66E0648BE2F8129B9C /* Theme.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		9D8CF2CB4775B54605ADD2FA = {
+			isa = PBXGroup;
+			children = (
+				9400427D9BE5A2D6DCEC353D /* NurRadyo */,
+				58B59D5D70F6B8C3FB24D0F2 /* NurRadyoTests */,
+				BB29589D2CFDB4AD7F81E6D5 /* NurRadyoUITests */,
+				9566DA792DF2730D98CCCD7D /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A9859BFDF9938E0C90719209 /* Menu */ = {
+			isa = PBXGroup;
+			children = (
+				C96969A9E20B7056FA6D03A5 /* AboutView.swift */,
+				0552D60E7D76D8ADF8AAC4C4 /* ContactView.swift */,
+				D116D62C85BAAF401FFD72A4 /* MainMenu.swift */,
+				1DB6177872D527A5E8D1B853 /* MenuOverlay.swift */,
+				D11BDBF1F8B083717EA36C27 /* ReadersView.swift */,
+				E2236A574E7F8E0B234E3847 /* TimerView.swift */,
+			);
+			path = Menu;
+			sourceTree = "<group>";
+		};
+		BB29589D2CFDB4AD7F81E6D5 /* NurRadyoUITests */ = {
+			isa = PBXGroup;
+			children = (
+				C1AA2C9C91B6777798AE3458 /* NurRadyoUITests.swift */,
+				C6378B400EBCC4F46ADA189A /* StoreScreenshotTests.swift */,
+				740E7532DFD2C0663478D918 /* UITestSupport.swift */,
+			);
+			path = NurRadyoUITests;
+			sourceTree = "<group>";
+		};
+		D565448241835B31A3188703 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				9F418157E84BA12C9DD0B122 /* ContactFormModelTests.swift */,
+				B6F8BF243B8776BA326BF482 /* LiveServerTests.swift */,
+				62711EF64D53452630CECF89 /* RadioStoreTests.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1FBB05E809114A4A7E52F17B /* NurRadyoUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DE4226D968F3EDFC71ABB9F5 /* Build configuration list for PBXNativeTarget "NurRadyoUITests" */;
+			buildPhases = (
+				AD7FB71F4029E5CA8DE691EA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				EAF7262F1C852C084E2B8CA6 /* PBXTargetDependency */,
+			);
+			name = NurRadyoUITests;
+			productName = NurRadyoUITests;
+			productReference = 07E07E2A385E8C3080D7D402 /* NurRadyoUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		59AA3A8AB2F2FDAA509D53CC /* NurRadyo */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CA2CCA90A22A4752854690B3 /* Build configuration list for PBXNativeTarget "NurRadyo" */;
+			buildPhases = (
+				8711FEA9DD0FF7A7C2F86D82 /* Sources */,
+				B375C4B78AE49415B5FBB110 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = NurRadyo;
+			productName = NurRadyo;
+			productReference = 57E242CAC8FF55DD3AC29029 /* NurRadyo.app */;
+			productType = "com.apple.product-type.application";
+		};
+		EF4AC96B4E880029733A2AA4 /* NurRadyoTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 77B5DB9C2FFA31FBAAB8B701 /* Build configuration list for PBXNativeTarget "NurRadyoTests" */;
+			buildPhases = (
+				D4A1D552F0F6E4B60532707F /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9DB8816EAB6688E508A62E35 /* PBXTargetDependency */,
+			);
+			name = NurRadyoTests;
+			productName = NurRadyoTests;
+			productReference = 38F72EEC4B694E684FC30F98 /* NurRadyoTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		4BABAC668FCA846D26CEC081 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					1FBB05E809114A4A7E52F17B = {
+						ProvisioningStyle = Automatic;
+						TestTargetID = 59AA3A8AB2F2FDAA509D53CC;
+					};
+					59AA3A8AB2F2FDAA509D53CC = {
+						ProvisioningStyle = Automatic;
+					};
+					EF4AC96B4E880029733A2AA4 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 0823FDD611082F30D33740ED /* Build configuration list for PBXProject "NurRadyo" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = tr;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				tr,
+			);
+			mainGroup = 9D8CF2CB4775B54605ADD2FA;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				59AA3A8AB2F2FDAA509D53CC /* NurRadyo */,
+				EF4AC96B4E880029733A2AA4 /* NurRadyoTests */,
+				1FBB05E809114A4A7E52F17B /* NurRadyoUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B375C4B78AE49415B5FBB110 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7B7B9BC7FD0A5E9C2D291725 /* Assets.xcassets in Resources */,
+				321C443CCED08D8361AF7536 /* PrivacyInfo.xcprivacy in Resources */,
+				55CDDD349427EB911FE01D69 /* besmele.mp3 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8711FEA9DD0FF7A7C2F86D82 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F33C4B66E5760E244F3FB42B /* AboutView.swift in Sources */,
+				78782013D235FE75A61ADA25 /* AppEnvironment.swift in Sources */,
+				1221C285278B245B8FD42A3C /* Backgrounds.swift in Sources */,
+				11B3ACEC4B029383654B3840 /* BrandIconData.swift in Sources */,
+				21E1B84E951729147CA04DEC /* BrandIconView.swift in Sources */,
+				5BEDE9E6898E1B0589897395 /* ContactFormModel.swift in Sources */,
+				0ACA47386EA02A75287CF8EA /* ContactView.swift in Sources */,
+				D1151DB514ED096D147385B3 /* ContentCache.swift in Sources */,
+				D919CB573B04A9FDA3402C66 /* FixtureTransport.swift in Sources */,
+				E2F2F6ECF4A0788ADD2FC33C /* Formatting.swift in Sources */,
+				F62D0D651EF819AD9BEF86C4 /* ImageLoader.swift in Sources */,
+				1536692326CC1A1EE95DA66B /* Layouts.swift in Sources */,
+				8C046BB7FAE6F4460CD1EA93 /* ListenerScreen.swift in Sources */,
+				54B2C32F3F13F835A9709B9C /* MainMenu.swift in Sources */,
+				62699A786781777F3914E663 /* MarqueeText.swift in Sources */,
+				44B774B6D1A2D625EB188A7B /* MenuOverlay.swift in Sources */,
+				EBACFD5875F121EFE44FE2A2 /* Models.swift in Sources */,
+				6AB94BA5D2A847875DFACAAB /* NRAudioLevelTap.m in Sources */,
+				8FECD5FC355B76BE575EC15C /* NetworkMonitor.swift in Sources */,
+				97C48F0BE8F80048E4B169A7 /* NurRadyoApp.swift in Sources */,
+				5887A8750F8272E3A990655E /* PlayButton.swift in Sources */,
+				02F0D0C08A7CEC0DD47FC8E8 /* RadioAPI.swift in Sources */,
+				42583E6774BC1422805DFDC4 /* RadioPlayer.swift in Sources */,
+				92EC97B385E9975F4CF53297 /* RadioSocket.swift in Sources */,
+				3D1640F9FE2E0CD8130FB9D0 /* RadioStore.swift in Sources */,
+				233D970BF4B7CBFCCC71531C /* ReadersView.swift in Sources */,
+				15692979434A278375E58384 /* RemoteImage.swift in Sources */,
+				B4ABF86EAD391985C08AB08E /* SVGPath.swift in Sources */,
+				4050C5CA71CF021D23D0F361 /* SecondTicker.swift in Sources */,
+				9FA92AE498D8D2240B6C9616 /* SleepTimer.swift in Sources */,
+				9B7E927B62A4150BB7EEFAA1 /* Slideshow.swift in Sources */,
+				9172A87A9E63C3564CAEF21D /* SocketProtocol.swift in Sources */,
+				473A1431C213A630845FD2EE /* Strings.swift in Sources */,
+				DBAD76284EFA8E577B344024 /* Theme.swift in Sources */,
+				B4A0968987DCBE5190917CA2 /* TimerView.swift in Sources */,
+				793A0D315254304BA4E373C9 /* VolumeControl.swift in Sources */,
+				5DE8372052B8BBD7A3FB203E /* Waveform.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AD7FB71F4029E5CA8DE691EA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4E7D0EE88B3A6F8D5F79380F /* NurRadyoUITests.swift in Sources */,
+				8F4B6E8C7EEF34495D7882BF /* StoreScreenshotTests.swift in Sources */,
+				93642ECEC7D9BAD0C848683E /* UITestSupport.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D4A1D552F0F6E4B60532707F /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FC4E3309F94EF37DA9944118 /* ContactFormModelTests.swift in Sources */,
+				761B0854B0AEF46956B97B4C /* HelpersTests.swift in Sources */,
+				964EF0202A9711348DF57F90 /* LiveServerTests.swift in Sources */,
+				0F634954C7C29C6089A2F308 /* ModelsTests.swift in Sources */,
+				A2CE4CBDDDB19FF9DE00C254 /* RadioAPITests.swift in Sources */,
+				6CC8216648C9939A16FB26A7 /* RadioStoreTests.swift in Sources */,
+				324E6DA7AA12DB762B839F4C /* SVGPathTests.swift in Sources */,
+				A18FD36B416D64CB2DBEE261 /* SocketProtocolTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9DB8816EAB6688E508A62E35 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 59AA3A8AB2F2FDAA509D53CC /* NurRadyo */;
+			targetProxy = 0ED051B9D92980A2FFAD06E5 /* PBXContainerItemProxy */;
+		};
+		EAF7262F1C852C084E2B8CA6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 59AA3A8AB2F2FDAA509D53CC /* NurRadyo */;
+			targetProxy = F71BD8EEC2656088CF4FB552 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		05B780E9EEF8D3EF45007EC8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		5425EFA046F6D81E5E4D606D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurradyo.radyo.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NurRadyo.app/NurRadyo";
+			};
+			name = Release;
+		};
+		745488E31D82F9F77EFCF548 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NurRadyo/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurradyo.radyo;
+				PRODUCT_NAME = NurRadyo;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "NurRadyo/Playback/NurRadyo-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8CEBF656FB08F6255D74F01D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_TREAT_WARNINGS_AS_ERRORS = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		9D1867BE53470290FD1BFB2E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurradyo.radyo.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = NurRadyo;
+			};
+			name = Debug;
+		};
+		9DCCAD0A4C700BFD16C4E95D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurradyo.radyo.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/NurRadyo.app/NurRadyo";
+			};
+			name = Debug;
+		};
+		E9F82FE77A8F9DC26D7C62F2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurradyo.radyo.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = NurRadyo;
+			};
+			name = Release;
+		};
+		F0404ED29B8097722851D933 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = NurRadyo/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = com.nurradyo.radyo;
+				PRODUCT_NAME = NurRadyo;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "NurRadyo/Playback/NurRadyo-Bridging-Header.h";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0823FDD611082F30D33740ED /* Build configuration list for PBXProject "NurRadyo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				05B780E9EEF8D3EF45007EC8 /* Debug */,
+				8CEBF656FB08F6255D74F01D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		77B5DB9C2FFA31FBAAB8B701 /* Build configuration list for PBXNativeTarget "NurRadyoTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9DCCAD0A4C700BFD16C4E95D /* Debug */,
+				5425EFA046F6D81E5E4D606D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		CA2CCA90A22A4752854690B3 /* Build configuration list for PBXNativeTarget "NurRadyo" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				745488E31D82F9F77EFCF548 /* Debug */,
+				F0404ED29B8097722851D933 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DE4226D968F3EDFC71ABB9F5 /* Build configuration list for PBXNativeTarget "NurRadyoUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9D1867BE53470290FD1BFB2E /* Debug */,
+				E9F82FE77A8F9DC26D7C62F2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 4BABAC668FCA846D26CEC081 /* Project object */;
+}
