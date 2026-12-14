@@ -78,6 +78,27 @@ jobs:
           xcrun simctl boot "$IPAD" || true
           scripts/ci-test.sh "$IPAD" ipad -only-testing:NurRadyoUITests
 
+      - name: Yayın derlemesi (imzasız arşiv)
+        if: env.FULL == 'true' && (success() || failure())
+        run: |
+          set -o pipefail
+          xcodebuild archive \
+            -project NurRadyo.xcodeproj -scheme NurRadyo -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/NurRadyo.xcarchive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            > ci-output/archive.log 2>&1 || {
+              grep -E "(error|warning): " -A4 ci-output/archive.log | head -200
+              tail -60 ci-output/archive.log
+              exit 1
+            }
+          grep -E "warning: " ci-output/archive.log | sort -u | head -40 || true
+          grep -E "\*\* ARCHIVE" ci-output/archive.log
+          APP=build/NurRadyo.xcarchive/Products/Applications/NurRadyo.app
+          du -sh "$APP"
+          ls "$APP"
+          plutil -p "$APP/Info.plist" | grep -E "CFBundle(ShortVersionString|Version|Identifier|DisplayName)|UIBackgroundModes|MinimumOSVersion|DTSDKName|DTXcode\b" -A1
+
       - name: Ekran görüntülerini günlüğe yaz
         if: env.LOG_SHOTS == 'true' && (success() || failure())
         run: scripts/ci-log-screenshots.sh ci-output

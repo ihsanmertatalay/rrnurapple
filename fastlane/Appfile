@@ -1,0 +1,2 @@
+# Uygulamanın paket kimliği. Değiştirirseniz project.yml içindeki PRODUCT_BUNDLE_IDENTIFIER ile aynı olmalı.
+app_identifier("com.nurradyo.radyo")

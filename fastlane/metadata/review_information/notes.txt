@@ -1,0 +1,7 @@
+Risale-i Nur Radyo is a free, ad-free internet radio app that plays a single 24/7 live audio stream (Turkish-language readings from the Risale-i Nur collection) operated by the developer.
+
+- No account, login, purchase or subscription is required. Tap the round "Dinle" (Listen) button on the main screen to start the live stream.
+- Audio continues in the background (UIBackgroundModes: audio) and can be controlled from the Lock Screen / Control Center.
+- "Menü" opens: sleep timer, picture mode (slideshow shown while listening), readers, about, and an optional contact form.
+- The contact form is optional. Name, e-mail and phone fields are optional; only the message is required. Nothing else is collected and there is no tracking or analytics.
+- All audio content is produced and broadcast by the developer's own radio station (nurradyo.com).

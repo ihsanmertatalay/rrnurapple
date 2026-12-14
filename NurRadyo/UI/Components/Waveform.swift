@@ -6,6 +6,8 @@ struct Waveform: View {
     let active: Bool
     let height: CGFloat
     let verticalPadding: CGFloat
+    /// Çubuklar arası boşluk (web: telefonda 1 px, geniş ekranda 2 px).
+    var gap: CGFloat = 1
     let level: () -> Float
 
     @StateObject private var model = WaveformModel()
@@ -15,9 +17,9 @@ struct Waveform: View {
         let bars = model.bars
         let active = active
         let verticalPadding = verticalPadding
+        let gap = gap
         return Canvas { context, size in
             let count = bars.count
-            let gap: CGFloat = 1
             let minimumBar: CGFloat = 4
             let barWidth = (size.width - gap * CGFloat(count - 1)) / CGFloat(count)
             let area = size.height - 2 * verticalPadding

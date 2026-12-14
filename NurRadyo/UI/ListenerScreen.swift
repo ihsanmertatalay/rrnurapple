@@ -178,12 +178,15 @@ private struct RadioPlayerView: View {
                     .accessibilityIdentifier("trackDescription")
                 }
 
+                // Telefonda ekranı boydan boya kaplar; geniş ekranda (web'deki gibi) en çok 600 pt
                 Waveform(
                     active: player.isPlaying,
                     height: vp.clampVh(44, 9, 80),
                     verticalPadding: vp.clampVh(4, 1, 10),
+                    gap: vp.width > 768 ? 2 : 1,
                     level: { [weak player] in player?.currentLevel() ?? 0 }
                 )
+                .frame(maxWidth: vp.width > 768 ? 600 : .infinity)
 
                 if radio.isPlaying {
                     CountdownText()

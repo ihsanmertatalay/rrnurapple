@@ -1,0 +1,48 @@
+# App Store Connect işlemleri. Kimlik bilgileri ortam değişkenlerinden okunur (GitHub Secrets):
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (anahtar dosyasının içeriği)
+default_platform(:ios)
+
+platform :ios do
+  private_lane :api_key do
+    app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_content: ENV.fetch("ASC_KEY_P8"),
+      is_key_content_base64: false,
+      in_house: false
+    )
+  end
+
+  desc "Mağaza metinlerini (ve varsa fastlane/screenshots içindeki görüntüleri) App Store Connect'e yükler"
+  lane :metadata do
+    screenshots = Dir.exist?(File.expand_path("screenshots", __dir__))
+    upload_to_app_store(
+      api_key: api_key,
+      skip_binary_upload: true,
+      skip_screenshots: !screenshots,
+      overwrite_screenshots: screenshots,
+      force: true,                      # HTML önizleme onayı sorma (CI)
+      precheck_include_in_app_purchases: false,
+      submit_for_review: false,
+      run_precheck_before_submit: false
+    )
+  end
+
+  desc "Yüklenmiş son derlemeyi incelemeye gönderir"
+  lane :submit do
+    upload_to_app_store(
+      api_key: api_key,
+      skip_binary_upload: true,
+      skip_metadata: true,
+      skip_screenshots: true,
+      force: true,
+      precheck_include_in_app_purchases: false,
+      submit_for_review: true,
+      automatic_release: false,
+      submission_information: {
+        add_id_info_uses_idfa: false,
+        export_compliance_uses_encryption: false
+      }
+    )
+  end
+end
