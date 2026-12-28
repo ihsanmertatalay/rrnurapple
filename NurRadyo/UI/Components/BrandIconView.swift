@@ -2,10 +2,18 @@ import SwiftUI
 
 /// Sosyal medya / marka ikonu (24×24 birimlik SVG yollarından çizilir, her boyutta keskin kalır).
 struct BrandIconView: View {
-    let iconId: String?
+    private let spec: BrandIconSpec
+
+    init(iconId: String?) {
+        spec = BrandIconData.spec(for: iconId)
+    }
+
+    init(spec: BrandIconSpec) {
+        self.spec = spec
+    }
 
     var body: some View {
-        let layers = BrandIconCache.layers(for: iconId)
+        let layers = BrandIconCache.layers(for: spec)
         Canvas { context, size in
             let scale = min(size.width, size.height) / 24
             let transform = CGAffineTransform(
@@ -29,8 +37,7 @@ private enum BrandIconCache {
 
     private static var cache: [String: [Layer]] = [:]
 
-    static func layers(for iconId: String?) -> [Layer] {
-        let spec = BrandIconData.spec(for: iconId)
+    static func layers(for spec: BrandIconSpec) -> [Layer] {
         if let cached = cache[spec.id] { return cached }
         let layers = spec.layers.map { Layer(color: Color(hex: $0.color), path: Path(svg: $0.path)) }
         cache[spec.id] = layers

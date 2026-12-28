@@ -42,6 +42,34 @@ final class HelpersTests: XCTestCase {
         }
     }
 
+    /// Aralık admin panelden gelir; değerler web sitesindeki JavaScript işleviyle üretildi.
+    func testListenerOffsetWithBoostMatchesWebsite() {
+        let samples: [(now: Double, small: Int, wide: Int)] = [
+            (1_797_549_642_572, 53, 830), (1_700_000_000_000, 46, 380),
+            (1_765_000_000_000, 45, 347), (1_800_000_123_456, 46, 403),
+        ]
+        for sample in samples {
+            func offset(_ low: Int, _ high: Int) -> Int {
+                ListenerMath.displayListenerOffset(nowMs: sample.now, boost: ListenerBoost(min: low, max: high))
+            }
+            XCTAssertEqual(offset(40, 55), sample.small)
+            XCTAssertEqual(offset(0, 1000), sample.wide)
+            XCTAssertEqual(offset(33, 33), 33)
+            XCTAssertEqual(offset(0, 0), 0)
+            // Geçersiz aralıkta sabit formüle dönülür
+            XCTAssertTrue((33...43).contains(offset(10, 5)))
+        }
+    }
+
+    func testEmblemData() {
+        XCTAssertGreaterThan(SVGPath.parse(EmblemData.tree).count, 100)
+        XCTAssertEqual(SVGPath.parse(EmblemData.sectors).filter { $0 == .close }.count, 3)
+        XCTAssertEqual(EmblemData.waveOpacity(at: 0), 0)
+        XCTAssertEqual(EmblemData.waveOpacity(at: 0.14), 1, accuracy: 0.001)
+        XCTAssertEqual(EmblemData.waveOpacity(at: 0.865), 0.14, accuracy: 0.001)
+        XCTAssertEqual(EmblemData.waveOpacity(at: 0.97), 0)
+    }
+
     func testRemainingSeconds() {
         let track = Track(id: "t", duration: 371)
         let state = RadioState(isPlaying: true, currentTrack: track, trackStartTime: 1_000_000, serverTime: 1_000_500)
@@ -133,6 +161,10 @@ final class HelpersTests: XCTestCase {
         XCTAssertEqual(LinkRules.featured(youtube), .youtube)
         XCTAssertEqual(LinkRules.featured(LinkItem(id: "7", name: "Kanal", url: "https://youtu.be/abc")), .youtube)
         XCTAssertNil(LinkRules.featured(instagram))
+
+        let appStore = LinkItem(id: "8", name: "iPhone App Store ", url: "https://apps.apple.com/tr/app/risale-i-nur-radyo/id6847299630?l=tr")
+        XCTAssertFalse(LinkRules.isHiddenOnIOS(appStore))
+        XCTAssertEqual(LinkRules.featured(appStore), .appStore)
 
         XCTAssertNotNil(LinkRules.openableURL("  https://nurradyo.com  "))
         XCTAssertNotNil(LinkRules.openableURL("mailto:bilgi@nurradyo.com"))

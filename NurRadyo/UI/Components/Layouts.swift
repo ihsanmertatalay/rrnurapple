@@ -58,9 +58,14 @@ struct CenteredFlowLayout: Layout {
 /// Dinleyici sayfasının dikey düzeni: [üst boşluk] [oynatıcı] [alt bölge].
 /// Üst boşluk ve alt bölge kalan yüksekliği eşit paylaşır, oynatıcı ortada kalır; alt bölge en az
 /// `bottomMinHeight` olur. İçerik ekrana sığmazsa (yatay telefon) toplam yükseklik büyür ve kaydırılır.
+/// Üçüncü alt görünüm (amblem) başlığın üstündeki mevcut boşluğa yerleşir; diğerlerinin yerini değiştirmez.
 struct ListenerColumnLayout: Layout {
     var viewportHeight: CGFloat
     var bottomMinHeight: CGFloat
+    /// Oynatıcının kendi üst boşluğu: amblem başlığa bu kadar yaklaşabilir.
+    var playerTopPadding: CGFloat
+    /// 0 ise amblem gösterilmez.
+    var emblemMaxHeight: CGFloat
 
     private struct Metrics {
         var top: CGFloat
@@ -69,7 +74,7 @@ struct ListenerColumnLayout: Layout {
     }
 
     private func metrics(width: CGFloat, subviews: Subviews) -> Metrics {
-        guard subviews.count == 2 else { return Metrics(top: 0, player: .zero, bottom: 0) }
+        guard subviews.count == 3 else { return Metrics(top: 0, player: .zero, bottom: 0) }
         let player = subviews[0].sizeThatFits(ProposedViewSize(width: width, height: nil))
         let free = max(0, viewportHeight - player.height)
         var bottom = (free / 2).rounded(.down)
@@ -88,7 +93,7 @@ struct ListenerColumnLayout: Layout {
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        guard subviews.count == 2 else { return }
+        guard subviews.count == 3 else { return }
         let values = metrics(width: bounds.width, subviews: subviews)
         subviews[0].place(
             at: CGPoint(x: bounds.midX, y: bounds.minY + values.top),
@@ -99,6 +104,15 @@ struct ListenerColumnLayout: Layout {
             at: CGPoint(x: bounds.minX, y: bounds.minY + values.top + values.player.height),
             anchor: .topLeading,
             proposal: ProposedViewSize(width: bounds.width, height: values.bottom)
+        )
+        // Amblem: üstte 6 pt pay bırakır, başlığa 2 pt'ye kadar yaklaşır; çok küçülecekse gösterilmez
+        let emblemBottom = values.top + playerTopPadding - 2
+        let available = min(emblemBottom - 6, emblemMaxHeight)
+        let emblemHeight = available < 40 ? 0 : available
+        subviews[2].place(
+            at: CGPoint(x: bounds.midX, y: bounds.minY + emblemBottom),
+            anchor: .bottom,
+            proposal: ProposedViewSize(width: emblemHeight * RadioEmblem.aspectRatio, height: emblemHeight)
         )
     }
 }

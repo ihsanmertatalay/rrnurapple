@@ -11,6 +11,7 @@
 		0ACA47386EA02A75287CF8EA /* ContactView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0552D60E7D76D8ADF8AAC4C4 /* ContactView.swift */; };
 		0F634954C7C29C6089A2F308 /* ModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50A78511BA6E953F6EAB2087 /* ModelsTests.swift */; };
 		11B3ACEC4B029383654B3840 /* BrandIconData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3DC4FB5EB422B782892B17B /* BrandIconData.swift */; };
+		E3B1E3DA7A00000000000002 /* EmblemData.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3B1E3DA7A00000000000001 /* EmblemData.swift */; };
 		1221C285278B245B8FD42A3C /* Backgrounds.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1C9888D32E5435773ADAB31 /* Backgrounds.swift */; };
 		1536692326CC1A1EE95DA66B /* Layouts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D0D47187A09274EBC5DC669 /* Layouts.swift */; };
 		15692979434A278375E58384 /* RemoteImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 915446CC048E4A8980A2D028 /* RemoteImage.swift */; };
@@ -27,6 +28,7 @@
 		54B2C32F3F13F835A9709B9C /* MainMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = D116D62C85BAAF401FFD72A4 /* MainMenu.swift */; };
 		55CDDD349427EB911FE01D69 /* besmele.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = E2344DB03D2383098F475E2A /* besmele.mp3 */; };
 		5887A8750F8272E3A990655E /* PlayButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABCB6DA04F52260FFA20711F /* PlayButton.swift */; };
+		E3B1E3DA7A00000000000004 /* RadioEmblem.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3B1E3DA7A00000000000003 /* RadioEmblem.swift */; };
 		5BEDE9E6898E1B0589897395 /* ContactFormModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EF827A0FA2BC6C083C8DB4B /* ContactFormModel.swift */; };
 		5DE8372052B8BBD7A3FB203E /* Waveform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC448778A5801A8C8BFF95A /* Waveform.swift */; };
 		62699A786781777F3914E663 /* MarqueeText.swift in Sources */ = {isa = PBXBuildFile; fileRef = 753177B1326B9404047644D3 /* MarqueeText.swift */; };
@@ -113,8 +115,10 @@
 		9F418157E84BA12C9DD0B122 /* ContactFormModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContactFormModelTests.swift; sourceTree = "<group>"; };
 		A46528EB7BDEDDF6B2A1D12B /* SVGPathTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SVGPathTests.swift; sourceTree = "<group>"; };
 		ABCB6DA04F52260FFA20711F /* PlayButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayButton.swift; sourceTree = "<group>"; };
+		E3B1E3DA7A00000000000003 /* RadioEmblem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RadioEmblem.swift; sourceTree = "<group>"; };
 		AD0FB2FAE7DE928EFF4B35BA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B3DC4FB5EB422B782892B17B /* BrandIconData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandIconData.swift; sourceTree = "<group>"; };
+		E3B1E3DA7A00000000000001 /* EmblemData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmblemData.swift; sourceTree = "<group>"; };
 		B5C6B9DE24BBCEBDD27D10FA /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		B6F8BF243B8776BA326BF482 /* LiveServerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveServerTests.swift; sourceTree = "<group>"; };
 		B8192761FE0600936771A269 /* SocketProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocketProtocol.swift; sourceTree = "<group>"; };
@@ -142,6 +146,7 @@
 				0D0D47187A09274EBC5DC669 /* Layouts.swift */,
 				753177B1326B9404047644D3 /* MarqueeText.swift */,
 				ABCB6DA04F52260FFA20711F /* PlayButton.swift */,
+				E3B1E3DA7A00000000000003 /* RadioEmblem.swift */,
 				915446CC048E4A8980A2D028 /* RemoteImage.swift */,
 				86479C6DE089FA6190311752 /* VolumeControl.swift */,
 				9AC448778A5801A8C8BFF95A /* Waveform.swift */,
@@ -153,6 +158,7 @@
 			isa = PBXGroup;
 			children = (
 				B3DC4FB5EB422B782892B17B /* BrandIconData.swift */,
+				E3B1E3DA7A00000000000001 /* EmblemData.swift */,
 				D9EB45371B802F7A17806656 /* Formatting.swift */,
 				B5C6B9DE24BBCEBDD27D10FA /* Models.swift */,
 				5B82C66D0168790593B6723B /* RadioAPI.swift */,
@@ -419,6 +425,7 @@
 				78782013D235FE75A61ADA25 /* AppEnvironment.swift in Sources */,
 				1221C285278B245B8FD42A3C /* Backgrounds.swift in Sources */,
 				11B3ACEC4B029383654B3840 /* BrandIconData.swift in Sources */,
+				E3B1E3DA7A00000000000002 /* EmblemData.swift in Sources */,
 				21E1B84E951729147CA04DEC /* BrandIconView.swift in Sources */,
 				5BEDE9E6898E1B0589897395 /* ContactFormModel.swift in Sources */,
 				0ACA47386EA02A75287CF8EA /* ContactView.swift in Sources */,
@@ -435,6 +442,7 @@
 				8FECD5FC355B76BE575EC15C /* NetworkMonitor.swift in Sources */,
 				97C48F0BE8F80048E4B169A7 /* NurRadyoApp.swift in Sources */,
 				5887A8750F8272E3A990655E /* PlayButton.swift in Sources */,
+				E3B1E3DA7A00000000000004 /* RadioEmblem.swift in Sources */,
 				02F0D0C08A7CEC0DD47FC8E8 /* RadioAPI.swift in Sources */,
 				42583E6774BC1422805DFDC4 /* RadioPlayer.swift in Sources */,
 				92EC97B385E9975F4CF53297 /* RadioSocket.swift in Sources */,
@@ -552,7 +560,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -653,7 +661,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";

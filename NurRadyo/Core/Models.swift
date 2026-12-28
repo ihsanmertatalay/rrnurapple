@@ -12,23 +12,27 @@ struct RadioState: Decodable, Equatable {
     var trackStartTime: Double?
     /// Yanıtın üretildiği an (sunucu saati, ms).
     var serverTime: Double?
+    /// Gerçek dinleyiciye eklenen sayının aralığı (admin panelden ayarlanır).
+    var listenerBoost: ListenerBoost?
 
     init(
         isPlaying: Bool = false,
         currentTrack: Track? = nil,
         listeners: Int = 0,
         trackStartTime: Double? = nil,
-        serverTime: Double? = nil
+        serverTime: Double? = nil,
+        listenerBoost: ListenerBoost? = nil
     ) {
         self.isPlaying = isPlaying
         self.currentTrack = currentTrack
         self.listeners = listeners
         self.trackStartTime = trackStartTime
         self.serverTime = serverTime
+        self.listenerBoost = listenerBoost
     }
 
     private enum CodingKeys: String, CodingKey {
-        case isPlaying, currentTrack, listeners, trackStartTime, serverTime
+        case isPlaying, currentTrack, listeners, trackStartTime, serverTime, listenerBoost
     }
 
     init(from decoder: Decoder) throws {
@@ -38,7 +42,13 @@ struct RadioState: Decodable, Equatable {
         listeners = c.flexInt(.listeners) ?? 0
         trackStartTime = c.flexDouble(.trackStartTime)
         serverTime = c.flexDouble(.serverTime)
+        listenerBoost = try? c.decodeIfPresent(ListenerBoost.self, forKey: .listenerBoost)
     }
+}
+
+struct ListenerBoost: Decodable, Equatable {
+    var min: Int
+    var max: Int
 }
 
 struct Track: Decodable, Equatable {

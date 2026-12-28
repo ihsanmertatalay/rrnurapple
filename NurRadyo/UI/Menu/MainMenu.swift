@@ -12,15 +12,27 @@ struct MainMenu: View {
 
     var body: some View {
         let links = store.links.filter { !LinkRules.isHiddenOnIOS($0) && LinkRules.openableURL($0.url) != nil }
-        let featured = links.filter { LinkRules.featured($0) != nil }
+        let stores = links.filter { LinkRules.featured($0) == .appStore }
+        let youtube = links.filter { LinkRules.featured($0) == .youtube }
         let others = links.filter { LinkRules.featured($0) == nil }
         let gap = vp.clampVh(rem(0.45), 1.2, rem(0.75))
         let sectionSpacing = vp.clampVh(rem(0.6), 1.6, rem(1))
 
         VStack(spacing: 0) {
-            if !featured.isEmpty {
+            // Mağaza (web'de Google Play ile yan yana; iOS'ta yalnızca App Store, bkz. LinkRules)
+            if !stores.isEmpty {
+                HStack(spacing: gap) {
+                    ForEach(stores) { link in
+                        StoreLink { open(link) }
+                    }
+                }
+                .padding(.bottom, gap)
+            }
+
+            // YouTube: altta tam genişlik
+            if !youtube.isEmpty {
                 VStack(spacing: gap) {
-                    ForEach(featured) { link in
+                    ForEach(youtube) { link in
                         FeaturedLink(link: link) { open(link) }
                     }
                 }
@@ -60,6 +72,41 @@ struct MainMenu: View {
     }
 }
 
+/// Mağaza kartı (web'deki `.menu-store-item`): logo + iki satır yazı.
+private struct StoreLink: View {
+    let action: () -> Void
+
+    @Environment(\.viewport) private var vp
+
+    var body: some View {
+        let iconSize = vp.clampVw(24, 7, 32)
+        Button(action: action) {
+            HStack(spacing: vp.clampVw(rem(0.35), 1.8, rem(0.6))) {
+                BrandIconView(spec: BrandIconData.appStore)
+                    .frame(width: iconSize, height: iconSize)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(Strings.storeForIPhone)
+                        .font(.system(size: vp.clampVw(rem(0.62), 2.8, rem(0.78)), weight: .medium))
+                        .foregroundColor(Palette.storeCaption)
+                    Text(Strings.storeAppStore)
+                        .font(.system(size: vp.clampVw(rem(0.78), 3.6, rem(1)), weight: .bold))
+                        .foregroundColor(Palette.featuredText)
+                }
+                .lineLimit(1)
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, rem(0.4))
+            .padding(.vertical, vp.clampVh(rem(0.6), 1.8, rem(0.9)))
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Color.white))
+            .shadow(color: Color.black.opacity(0.25), radius: 7, x: 0, y: 4)
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(PressScaleStyle(scale: 0.97))
+        .accessibilityAddTraits(.isLink)
+        .accessibilityIdentifier("storeLink")
+    }
+}
+
 private struct FeaturedLink: View {
     let link: LinkItem
     let action: () -> Void
@@ -76,8 +123,8 @@ private struct FeaturedLink: View {
                 Text(link.name)
                     .font(.system(size: vp.clampVh(rem(0.95), 2.2, rem(1.1)), weight: .bold))
                     .foregroundColor(Palette.featuredText)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.85)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Text("›")
                     .font(.rem(1.5))

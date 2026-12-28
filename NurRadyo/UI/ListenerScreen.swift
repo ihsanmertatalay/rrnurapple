@@ -86,16 +86,33 @@ private struct ListenerContent: View {
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: false) {
-            ListenerColumnLayout(viewportHeight: viewport.height, bottomMinHeight: menuCenter + rem(2.4)) {
+            ListenerColumnLayout(
+                viewportHeight: viewport.height,
+                bottomMinHeight: menuCenter + rem(2.4),
+                playerTopPadding: viewport.playerTopPadding,
+                emblemMaxHeight: emblemMaxHeight
+            ) {
                 RadioPlayerView(onOpenTimer: onOpenTimer)
                     .frame(maxWidth: 1200)
                 NoticeStrip(notices: store.notices)
                     .padding(.horizontal, 16)
                     .padding(.bottom, menuCenter)
+                RadioEmblem()
             }
         }
         .bounceOnlyWhenScrollable()
     }
+
+    /// Yan çevrilmiş telefonda başlığın üstünde yer yoktur.
+    private var emblemMaxHeight: CGFloat {
+        if viewport.width > viewport.height, viewport.height <= 500 { return 0 }
+        return min(viewport.vh(15.4), 170)
+    }
+}
+
+private extension Viewport {
+    /// Oynatıcının (`.radio-player`) üst boşluğu.
+    var playerTopPadding: CGFloat { clampVh(rem(0.5), 3, rem(3)) }
 }
 
 /// Alttaki kayan duyuru şeridi (web'deki `.notice-marquee`).
@@ -220,7 +237,7 @@ private struct RadioPlayerView: View {
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.top, vp.clampVh(rem(0.5), 3, rem(3)))
+        .padding(.top, vp.playerTopPadding)
         .padding(.bottom, vp.clampVh(rem(0.25), 1, rem(1)))
     }
 }
@@ -288,7 +305,10 @@ private struct ListenerCountText: View {
     @EnvironmentObject private var ticker: SecondTicker
 
     var body: some View {
-        let count = store.radioState.listeners + ListenerMath.displayListenerOffset(nowMs: ticker.nowMs)
+        let count = store.radioState.listeners + ListenerMath.displayListenerOffset(
+            nowMs: ticker.nowMs,
+            boost: store.radioState.listenerBoost
+        )
         Text(Strings.listeners(count))
             .font(.rem(0.9))
             .foregroundColor(Color.white.opacity(0.5))

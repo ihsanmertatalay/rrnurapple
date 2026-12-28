@@ -29,6 +29,7 @@ struct FixtureTransport: HTTPTransport {
             body = """
             [{"id":"l0","name":"Play Store Android Uygulama İndir","url":"https://play.google.com/store/apps/details?id=x","iconId":null},
              {"id":"l1","name":"YouTube'den İzle","url":"https://www.youtube.com/@RisaleiNurRadyo/streams","iconId":"youtube"},
+             {"id":"l6","name":"iPhone App Store","url":"https://apps.apple.com/tr/app/risale-i-nur-radyo/id6847299630","iconId":null},
              {"id":"l2","name":"Instagram","url":"https://instagram.com/nurradyo","iconId":"instagram"},
              {"id":"l3","name":"Telegram","url":"https://t.me/nurradyo","iconId":"telegram"},
              {"id":"l4","name":"WhatsApp","url":"https://wa.me/900000000000","iconId":"whatsapp"},

@@ -16,6 +16,8 @@ enum Palette {
     static let errorTint = Color(hex: 0xFF6363)
     static let ink = Color(hex: 0x1A1A2E)
     static let featuredText = Color(hex: 0x222222)
+    static let storeCaption = Color(hex: 0x666666)
+    static let wave = Color(hex: 0xF5DCA5)          // amblemdeki yayın dalgaları
 }
 
 extension Color {
@@ -42,6 +44,10 @@ struct Viewport: Equatable {
 
     func clampVh(_ minimum: CGFloat, _ percent: CGFloat, _ maximum: CGFloat) -> CGFloat {
         min(max(vh(percent), minimum), maximum)
+    }
+
+    func clampVw(_ minimum: CGFloat, _ percent: CGFloat, _ maximum: CGFloat) -> CGFloat {
+        min(max(vw(percent), minimum), maximum)
     }
 
     var isShort: Bool { height <= 560 }

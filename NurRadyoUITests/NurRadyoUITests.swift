@@ -56,6 +56,7 @@ final class NurRadyoUITests: UITestCase {
         assertLabel(title, "label == %@", "Menü")
         assertLabel(app.element("featuredLink"), "label CONTAINS %@", "YouTube")
         XCTAssertEqual(app.buttons.matching(identifier: "featuredLink").count, 1)
+        XCTAssertEqual(app.buttons.matching(identifier: "storeLink").count, 1)
         XCTAssertEqual(app.buttons.matching(identifier: "socialLink").count, 4)
         // Başka platformların mağaza bağlantıları iOS'ta gösterilmez
         let playStore = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS[c] %@", "Play Store"))

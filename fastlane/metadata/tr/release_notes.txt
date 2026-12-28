@@ -1,1 +1,3 @@
-İlk sürüm.
+• Ana ekrana ağaç amblemi ve yayılan yayın dalgaları eklendi
+• Menü görünümü yenilendi
+• Küçük iyileştirmeler

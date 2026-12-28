@@ -59,9 +59,10 @@ final class RadioStoreTests: XCTestCase {
         store.setForeground(true)
         await wait("bağlantılar gelmeli") { !store.links.isEmpty }
         let visible = store.links.filter { !LinkRules.isHiddenOnIOS($0) }
-        XCTAssertEqual(store.links.count, 6)
-        XCTAssertEqual(visible.count, 5)
+        XCTAssertEqual(store.links.count, 7)
+        XCTAssertEqual(visible.count, 6)
         XCTAssertFalse(visible.contains { $0.url.contains("play.google.com") })
-        XCTAssertEqual(visible.filter { LinkRules.featured($0) != nil }.map(\.name), ["YouTube'den İzle"])
+        XCTAssertEqual(visible.filter { LinkRules.featured($0) == .youtube }.map(\.name), ["YouTube'den İzle"])
+        XCTAssertEqual(visible.filter { LinkRules.featured($0) == .appStore }.map(\.name), ["iPhone App Store"])
     }
 }

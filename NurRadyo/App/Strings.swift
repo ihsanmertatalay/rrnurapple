@@ -22,6 +22,8 @@ enum Strings {
     static let back = "← Geri"
     static let backAccessibility = "Geri"
     static let close = "Kapat"
+    static let storeForIPhone = "iPhone için"
+    static let storeAppStore = "App Store"
     static let menuTimer = "Zamanlayıcı"
     static let menuSlideshow = "Resim Modu"
     static let menuReaders = "Okuyanlar"

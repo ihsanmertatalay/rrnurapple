@@ -45,12 +45,16 @@ enum Formatting {
 /// Web sitesi ve Android sürümüyle aynı hesaplar.
 enum ListenerMath {
     /// Gösterilen dinleyici sayısına eklenen, 2 dakikalık pencerelerde değişen sayı.
-    static func displayListenerOffset(nowMs: Double) -> Int {
+    /// Aralık sunucudan gelir; gelmediyse (eski sunucu) sabit formül kullanılır.
+    static func displayListenerOffset(nowMs: Double, boost: ListenerBoost? = nil) -> Int {
         func seeded(_ seed: Double) -> Double {
             let x = sin(seed) * 10_000
             return x - floor(x)
         }
         let seed = floor(nowMs / 120_000)
+        if let boost, boost.min >= 0, boost.max >= boost.min, boost.max < 1_000_000_000 {
+            return boost.min + Int(floor(seeded(seed) * Double(boost.max - boost.min + 1)))
+        }
         let base = Int(floor(seeded(seed) * 11)) + 23
         let direction = seeded(seed + 99) > 0.5 ? 1 : -1
         return min(max(base + direction, 33), 43)
@@ -148,6 +152,7 @@ enum Validation {
 /// Menüde gösterilecek bağlantıların seçimi.
 enum LinkRules {
     enum Featured: Equatable {
+        case appStore
         case youtube
     }
 
@@ -166,6 +171,7 @@ enum LinkRules {
     /// Menünün üstünde beyaz kart olarak öne çıkarılan bağlantılar.
     static func featured(_ link: LinkItem) -> Featured? {
         let url = link.url.lowercased()
+        if url.contains("apps.apple.com") || url.contains("itunes.apple.com") { return .appStore }
         if link.iconId == "youtube" || url.contains("youtube.com") || url.contains("youtu.be") {
             return .youtube
         }

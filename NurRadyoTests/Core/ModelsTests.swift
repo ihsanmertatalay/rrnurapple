@@ -28,6 +28,13 @@ final class ModelsTests: XCTestCase {
         XCTAssertEqual(state.currentTrack?.duration, 371)
     }
 
+    func testRadioStateListenerBoost() throws {
+        let state = try decode(RadioState.self, #"{"listeners":2,"listenerBoost":{"min":40,"max":55}}"#)
+        XCTAssertEqual(state.listenerBoost, ListenerBoost(min: 40, max: 55))
+        XCTAssertNil(try decode(RadioState.self, #"{"listeners":2}"#).listenerBoost)
+        XCTAssertNil(try decode(RadioState.self, #"{"listeners":2,"listenerBoost":"yok"}"#).listenerBoost)
+    }
+
     func testRadioStateToleratesMissingAndOddFields() throws {
         let empty = try decode(RadioState.self, "{}")
         XCTAssertEqual(empty, RadioState())
