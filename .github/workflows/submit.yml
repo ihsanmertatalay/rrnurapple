@@ -1,0 +1,39 @@
+name: İncelemeye gönder
+
+# Daha önce yüklenmiş bir derlemeyi App Store incelemesine gönderir; yeniden derleme yapmaz.
+# Sürüm numarası project.yml'den, sürüm notu fastlane/metadata/tr/release_notes.txt dosyasından alınır.
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: Derleme numarası (boşsa en son yüklenen)
+        type: string
+        default: ''
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  submit:
+    name: İncelemeye gönder
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      BUILD_NUMBER: ${{ inputs.build_number }}
+      FASTLANE_SKIP_UPDATE_CHECK: '1'
+      LC_ALL: C.UTF-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: fastlane
+        run: command -v fastlane || sudo gem install fastlane --no-document
+
+      - name: Gönder
+        run: fastlane ios submit

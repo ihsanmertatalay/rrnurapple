@@ -1,5 +1,7 @@
 # App Store Connect işlemleri. Kimlik bilgileri ortam değişkenlerinden okunur (GitHub Secrets):
 #   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 (anahtar dosyasının içeriği)
+require "tmpdir"
+
 default_platform(:ios)
 
 platform :ios do
@@ -28,21 +30,31 @@ platform :ios do
     )
   end
 
-  desc "Yüklenmiş son derlemeyi incelemeye gönderir"
+  desc "Yüklenmiş derlemeyi incelemeye gönderir (sürümü açar, yalnızca sürüm notunu yazar)"
+  # Diğer mağaza metinleri ve görseller App Store Connect'teki haliyle kalır.
+  # BUILD_NUMBER verilmezse en son yüklenen derleme seçilir.
   lane :submit do
-    upload_to_app_store(
-      api_key: api_key,
-      skip_binary_upload: true,
-      skip_metadata: true,
-      skip_screenshots: true,
-      force: true,
-      precheck_include_in_app_purchases: false,
-      submit_for_review: true,
-      automatic_release: false,
-      submission_information: {
-        add_id_info_uses_idfa: false,
-        export_compliance_uses_encryption: false
+    version = File.read(File.expand_path("../project.yml", __dir__))[/MARKETING_VERSION: "([^"]+)"/, 1]
+    notes = File.read(File.expand_path("metadata/tr/release_notes.txt", __dir__)).strip
+    build = ENV["BUILD_NUMBER"].to_s.strip
+    Dir.mktmpdir do |empty|
+      options = {
+        api_key: api_key,
+        app_version: version,
+        release_notes: { "tr" => notes },
+        metadata_path: empty,             # fastlane/metadata içindeki diğer metinler gönderilmesin
+        skip_binary_upload: true,
+        skip_screenshots: true,
+        force: true,
+        precheck_include_in_app_purchases: false,
+        submit_for_review: true,
+        automatic_release: false,         # onaydan sonra App Store Connect'ten elle yayınlanır
+        submission_information: {
+          export_compliance_uses_encryption: false
+        }
       }
-    )
+      options[:build_number] = build unless build.empty?
+      upload_to_app_store(options)
+    end
   end
 end
